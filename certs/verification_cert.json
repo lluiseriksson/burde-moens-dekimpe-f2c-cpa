@@ -1,0 +1,335 @@
+{
+  "payload": {
+    "base_case_f23": {
+      "caseA_eqs": [
+        "a1*a3 - a2**2 + a2",
+        "-a1",
+        "a3",
+        "a1*a3 - a2**2 - a2"
+      ],
+      "caseB_eqs": [
+        "b",
+        "-a**2 + a + f4",
+        "-d4 + f5",
+        "b",
+        "-a**2 - a - f4",
+        "b",
+        "1 - 2*a"
+      ]
+    },
+    "char2_bracket_cpa": {
+      "2": {
+        "dim": 3,
+        "non_central": false,
+        "triples_checked": 27
+      },
+      "3": {
+        "dim": 5,
+        "non_central": true,
+        "triples_checked": 125
+      },
+      "4": {
+        "dim": 8,
+        "non_central": true,
+        "triples_checked": 512
+      },
+      "5": {
+        "dim": 14,
+        "non_central": true,
+        "triples_checked": 2744
+      }
+    },
+    "f26_gf5_exhaustive": {
+      "basis_r1": {
+        "com4_com5_com6_all_pass": true,
+        "complete": true,
+        "non_central": true,
+        "r": 1,
+        "triples_checked": 12167,
+        "u11_lyndon": [
+          [
+            [
+              0,
+              0,
+              0,
+              0,
+              1
+            ],
+            4
+          ]
+        ],
+        "u12_lyndon": [
+          [
+            [
+              0,
+              0,
+              0,
+              1,
+              1
+            ],
+            1
+          ],
+          [
+            [
+              0,
+              0,
+              1,
+              0,
+              1
+            ],
+            3
+          ]
+        ],
+        "u22_lyndon": [
+          [
+            [
+              0,
+              0,
+              1,
+              1,
+              1
+            ],
+            4
+          ],
+          [
+            [
+              0,
+              1,
+              0,
+              1,
+              1
+            ],
+            1
+          ]
+        ]
+      },
+      "basis_r2": {
+        "com4_com5_com6_all_pass": true,
+        "complete": true,
+        "non_central": true,
+        "r": 2,
+        "triples_checked": 12167,
+        "u11_lyndon": [
+          [
+            [
+              0,
+              0,
+              0,
+              1,
+              1
+            ],
+            4
+          ],
+          [
+            [
+              0,
+              0,
+              1,
+              0,
+              1
+            ],
+            2
+          ]
+        ],
+        "u12_lyndon": [
+          [
+            [
+              0,
+              0,
+              1,
+              1,
+              1
+            ],
+            1
+          ],
+          [
+            [
+              0,
+              1,
+              0,
+              1,
+              1
+            ],
+            4
+          ]
+        ],
+        "u22_lyndon": [
+          [
+            [
+              0,
+              1,
+              1,
+              1,
+              1
+            ],
+            4
+          ]
+        ]
+      },
+      "dim_F26": 23,
+      "p7_four_basis_solutions": {
+        "1": {
+          "eq1_zero": true,
+          "eq2_zero": true
+        },
+        "2": {
+          "eq1_zero": true,
+          "eq2_zero": true
+        },
+        "3": {
+          "eq1_zero": true,
+          "eq2_zero": true
+        },
+        "4": {
+          "eq1_zero": true,
+          "eq2_zero": true
+        }
+      }
+    },
+    "free_lie_char0_and_char3": {
+      "char0_cross_check_max_nullity_k_2_to_9": {
+        "2": 0,
+        "3": 0,
+        "4": 0,
+        "5": 0,
+        "6": 0,
+        "7": 0,
+        "8": 0,
+        "9": 0
+      },
+      "p3_P_in_F2_hits_k_2_to_9": {
+        "2": [],
+        "3": [
+          1,
+          2
+        ],
+        "4": [],
+        "5": [],
+        "6": [],
+        "7": [],
+        "8": [],
+        "9": [
+          1,
+          2,
+          4,
+          5,
+          7,
+          8
+        ]
+      },
+      "p3_k9_cube_obstruction": {
+        "P36_in_F2": false,
+        "P36_minus_P12_cubed_in_F2": true,
+        "P63_in_F2": false,
+        "P63_minus_P21_cubed_in_F2": true
+      },
+      "witt_dims_1_to_9": {
+        "1": 2,
+        "2": 1,
+        "3": 2,
+        "4": 3,
+        "5": 6,
+        "6": 9,
+        "7": 18,
+        "8": 30,
+        "9": 56
+      }
+    },
+    "jacobson_formula": {
+      "11": {
+        "all_match": true,
+        "terms_verified": 10
+      },
+      "3": {
+        "all_match": true,
+        "terms_verified": 2
+      },
+      "5": {
+        "all_match": true,
+        "terms_verified": 4
+      },
+      "7": {
+        "all_match": true,
+        "terms_verified": 6
+      }
+    },
+    "lemma2_coproduct": {
+      "2": {
+        "ok": true,
+        "pairs_checked": 12
+      },
+      "3": {
+        "ok": true,
+        "pairs_checked": 32
+      },
+      "4": {
+        "ok": true,
+        "pairs_checked": 80
+      },
+      "5": {
+        "ok": true,
+        "pairs_checked": 192
+      },
+      "6": {
+        "ok": true,
+        "pairs_checked": 448
+      }
+    },
+    "theorem1_associative": {
+      "exact_QQ_nullities": {
+        "m=3,k=1": {
+          "expected": 4,
+          "nullity": 4,
+          "nvars": 6,
+          "rank": 2
+        },
+        "m=3,k=2": {
+          "expected": 5,
+          "nullity": 5,
+          "nvars": 12,
+          "rank": 7
+        },
+        "m=3,k=3": {
+          "expected": 6,
+          "nullity": 6,
+          "nvars": 24,
+          "rank": 18
+        },
+        "m=3,k=4": {
+          "expected": 7,
+          "nullity": 7,
+          "nvars": 48,
+          "rank": 41
+        },
+        "m=4,k=1": {
+          "expected": 5,
+          "nullity": 5,
+          "nvars": 8,
+          "rank": 3
+        },
+        "m=4,k=2": {
+          "expected": 6,
+          "nullity": 6,
+          "nvars": 16,
+          "rank": 10
+        },
+        "m=4,k=3": {
+          "expected": 7,
+          "nullity": 7,
+          "nvars": 32,
+          "rank": 25
+        }
+      },
+      "identities_k_1_to_7": {
+        "1": true,
+        "2": true,
+        "3": true,
+        "4": true,
+        "5": true,
+        "6": true,
+        "7": true
+      }
+    }
+  },
+  "payload_sha256": "1f0f2b7b5e401ecae478135258d577f61e1c49c9e70fb500f7a026514b0e9da7"
+}

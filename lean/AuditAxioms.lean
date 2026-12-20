@@ -1,0 +1,20 @@
+import ChainBracketSystem
+
+#print axioms ChainBracketSystem.isFullChain_of_isChain
+#print axioms ChainBracketSystem.fullChain_rotate
+#print axioms ChainBracketSystem.fullChain_flip_at
+#print axioms ChainBracketSystem.fullChain_swap_adj
+#print axioms ChainBracketSystem.fullChain_eq_normWord
+#print axioms ChainBracketSystem.chain_classification
+#print axioms ChainBracketSystem.isChain_of_coeff
+#print axioms ChainBracketSystem.chain_coeff_unique
+#print axioms ChainBracketSystem.countMasks_eq_binom
+#print axioms ChainBracketSystem.interleave_length
+#print axioms ChainBracketSystem.interleave_countY
+#print axioms ChainBracketSystem.mod3_pigeonhole
+#print axioms ChainBracketSystem.mod_p_dim_count
+#print axioms ChainBracketSystem.mod3_dim_zero
+#print axioms ChainBracketSystem.f23_caseA_elim
+#print axioms ChainBracketSystem.f23_caseB_int_contra
+#print axioms ChainBracketSystem.gf5_chain_witness_isChain
+#print axioms ChainBracketSystem.gf5_chain_witness_nonzero

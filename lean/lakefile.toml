@@ -1,0 +1,7 @@
+name = "chain-bracket-system"
+version = "0.1.0"
+defaultTargets = ["ChainBracketSystem"]
+
+[[lean_lib]]
+name = "ChainBracketSystem"
+leanOptions = { warningAsError = true }

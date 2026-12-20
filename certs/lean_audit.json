@@ -1,0 +1,136 @@
+{
+  "lean_version": "4.36.0",
+  "warning_as_error": true,
+  "pure_init": true,
+  "leanchecker_fresh": "OK",
+  "source_lines": 505,
+  "theorem_count": 18,
+  "allowed_axioms": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+  ],
+  "zero_axiom_theorems": 2,
+  "theorems": [
+    {
+      "name": "ChainBracketSystem.isFullChain_of_isChain",
+      "axioms": [
+        "propext",
+        "Quot.sound"
+      ]
+    },
+    {
+      "name": "ChainBracketSystem.fullChain_rotate",
+      "axioms": [
+        "propext",
+        "Quot.sound"
+      ]
+    },
+    {
+      "name": "ChainBracketSystem.fullChain_flip_at",
+      "axioms": [
+        "propext",
+        "Quot.sound"
+      ]
+    },
+    {
+      "name": "ChainBracketSystem.fullChain_swap_adj",
+      "axioms": [
+        "propext",
+        "Quot.sound"
+      ]
+    },
+    {
+      "name": "ChainBracketSystem.fullChain_eq_normWord",
+      "axioms": [
+        "propext",
+        "Quot.sound"
+      ]
+    },
+    {
+      "name": "ChainBracketSystem.chain_classification",
+      "axioms": [
+        "propext",
+        "Quot.sound"
+      ]
+    },
+    {
+      "name": "ChainBracketSystem.isChain_of_coeff",
+      "axioms": [
+        "propext",
+        "Quot.sound"
+      ]
+    },
+    {
+      "name": "ChainBracketSystem.chain_coeff_unique",
+      "axioms": [
+        "propext",
+        "Quot.sound"
+      ]
+    },
+    {
+      "name": "ChainBracketSystem.countMasks_eq_binom",
+      "axioms": [
+        "propext"
+      ]
+    },
+    {
+      "name": "ChainBracketSystem.interleave_length",
+      "axioms": [
+        "propext",
+        "Quot.sound"
+      ]
+    },
+    {
+      "name": "ChainBracketSystem.interleave_countY",
+      "axioms": [
+        "propext",
+        "Quot.sound"
+      ]
+    },
+    {
+      "name": "ChainBracketSystem.mod3_pigeonhole",
+      "axioms": [
+        "propext",
+        "Quot.sound"
+      ]
+    },
+    {
+      "name": "ChainBracketSystem.mod_p_dim_count",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    {
+      "name": "ChainBracketSystem.mod3_dim_zero",
+      "axioms": []
+    },
+    {
+      "name": "ChainBracketSystem.f23_caseA_elim",
+      "axioms": []
+    },
+    {
+      "name": "ChainBracketSystem.f23_caseB_int_contra",
+      "axioms": [
+        "propext",
+        "Quot.sound"
+      ]
+    },
+    {
+      "name": "ChainBracketSystem.gf5_chain_witness_isChain",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    {
+      "name": "ChainBracketSystem.gf5_chain_witness_nonzero",
+      "axioms": [
+        "propext"
+      ]
+    }
+  ]
+}
