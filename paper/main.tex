@@ -29,12 +29,12 @@
 \newcommand{\n}{\mathfrak{n}}
 \newcommand{\q}{\mathfrak{q}}
 \newcommand{\ad}{\operatorname{ad}}
-\newcommand{\id}{\operatorname{id}}
 \newcommand{\Der}{\operatorname{Der}}
 \newcommand{\charK}{\operatorname{char}}
 \newcommand{\spn}{\operatorname{span}}
+\newcommand{\CPA}{\operatorname{CPA}}
 
-\title{Centrality and Modular Phase Transition of Commutative Post-Lie Algebra Structures on Two-Generated Free-Nilpotent Lie Algebras}
+\title{Complete Classification and Modular Phase Transition of Commutative Post-Lie Algebra Structures on Two-Generated Free-Nilpotent Lie Algebras}
 \author{Lluis Eriksson\\
 \small AIRR Science\\
 \small \texttt{editor@airr.science}}
@@ -44,61 +44,57 @@
 \maketitle
 
 \begin{abstract}
-Burde, Moens, and Dekimpe (2017; \emph{J.\ Algebra} 526 (2019), 12 to 29) conjectured that all commutative post-Lie algebra structures (CPA-structures) on the free-nilpotent Lie algebra $F_{g,c}$ are central for all $g \ge 2$ and $c \ge 3$ in characteristic zero, and verified the two-generated case computationally for $3 \le c \le 10$. We resolve the two-generated ($g = 2$) case unconditionally for all $c \ge 3$, and determine the sharp behavior across all field characteristics.
+Burde, Moens, and Dekimpe (arXiv:1711.01964; published as Burde, Dekimpe, and Moens, \emph{J.\ Algebra} 526 (2019), 12 to 29) conjectured that all commutative post-Lie algebra structures (CPA-structures) on the free-nilpotent Lie algebra $F_{g,c}$ are central for all $g \ge 2$ and $c \ge 3$ in characteristic zero, and verified the two-generated case computationally for $3 \le c \le 10$. We resolve the two-generated ($g = 2$) case unconditionally for all $c \ge 3$ and across every field characteristic, obtaining a complete classification of non-central CPA-structures modulo central ones.
 
-First, we prove analytically that for any commutative ring $R$ with $1$, any $m \ge 3$, and any $k \ge 0$, every homogeneous solution $(a_0,\dots,a_{m-1}) \in (R\langle x,y\rangle_k)^m$ of the associative chain system $[x,a_i]+[y,a_{i+1}]=0$ ($0 \le i \le m-2$) is uniquely given by $a_i = \sum_{t=0}^k c_{i+t} P_{k-t,t}(x,y)$, where $P_{k-t,t}$ is the sum of all words of length $k$ with $k-t$ copies of $x$ and $t$ copies of $y$. This combinatorial classification is formalized in Pure-\texttt{Init} Lean~4.36.0 (505 lines, 18 theorems, verified with \texttt{leanchecker} using only the standard axioms \texttt{propext}, \texttt{Classical.choice}, and \texttt{Quot.sound}, with 2 theorems using no axioms). Second, via an exact unshuffle coproduct identity $\Delta(P_{k-t,t}) = \sum \binom{k}{|w_1|} w_1 \otimes w_2$, Lucas's theorem, Jacobson's formula, and the PBW basis of $K\langle x,y\rangle$, we prove analytically that every CPA-structure on $F_{2,c}(K)$ is central for all $c \ge 3$ when $\charK(K) \in \{0,3\}$, and for all $3 \le c \le p$ when $\charK(K) = p \ge 5$. Third, we prove that the bound $c \le p$ is sharp for every prime $p \ge 5$: at $c = p+1$, all CPA-structures on $F_{2,p+1}(K)$ form a $K$-vector space whose quotient modulo the central CPA-structures has exact dimension $p-3$, spanned explicitly by $x_1 \cdot x_1 = -P_{p-r,r}$, $x_1 \cdot x_2 = P_{p-r-1,r+1}$, $x_2 \cdot x_2 = -P_{p-r-2,r+2}$ ($1 \le r \le p-3$). All non-trivial finite claims are additionally verified by zero-float exact Python/SymPy computation (including all $23^3 = 12{,}167$ basis triples of $F_{2,6}(\mathbb{F}_5)$ for both basis elements), alongside a 50-digit \texttt{mpmath} high-precision numerical cross-check of the asymptotic central-dimension ratio $z(F_{2,c}) \to 1/2$.
+First, we prove analytically that for any commutative ring $R$ with $1$, any $m \ge 3$, and any $k \ge 0$, every homogeneous solution $(a_0,\dots,a_{m-1}) \in (R\langle x,y\rangle_k)^m$ of $[x,a_i]+[y,a_{i+1}]=0$ ($0 \le i \le m-2$) is uniquely given by $a_i = \sum_{t=0}^k c_{i+t} P_{k-t,t}(x,y)$, where $P_{k-t,t}$ is the sum of all words of length $k$ with $k-t$ copies of $x$ and $t$ copies of $y$. The underlying combinatorial word-chain classification (\texttt{IsChain}, for any set $\alpha$, $m \ge 3$, $k \ge 0$, plus converse, uniqueness, and auxiliary lemmas) is formalized in Pure-\texttt{Init} Lean~4.36.0 (505 lines, 18 theorems, verified with \texttt{leanchecker} within $\{\texttt{propext},\texttt{Classical.choice},\texttt{Quot.sound}\}$, with 2 theorems using no axioms); the associative ring equivalence and Lie-algebraic bridges are proved analytically here. Second, using the exact unshuffle coproduct formula $\Delta(P_{k-t,t}) = \sum_{|w_1|+|w_2|=k,\,|w_1|_y+|w_2|_y=t} \binom{k}{|w_1|} w_1 \otimes w_2$, Lucas's theorem, Jacobson's formula, and the PBW basis of $K\langle x,y\rangle$, we prove analytically that for every field $K$ and every $c \ge 3$, every CPA-structure on $F_{2,c}(K)$ is central if $\charK(K) \in \{0,3\}$, or if $\charK(K) = p \ge 5$ and $c \notin \{p^r+1 : r \ge 1\}$. Third, when $\charK(K) = p \ge 5$ and $c = p^r + 1$ ($r \ge 1$), every CPA-structure on $F_{2,c}(K)$ is complete with $\g \cdot \g \subseteq \g^{p^r}$ and $\g \cdot [\g,\g] = 0$, the set $\CPA(F_{2,c}(K))$ is a $K$-vector space, and $\CPA(F_{2,c}(K))/\CPA_{\mathrm{central}}(F_{2,c}(K))$ has exact dimension $p^{r-1}(p-3)$ with an explicit basis of symmetric word sums. Enumerated finite checks (Table~\ref{tab:exact}) are verified by zero-float Python/SymPy computation, accompanied by a 50-digit \texttt{mpmath} numerical cross-check of the central-dimension ratio $z(F_{2,c})$.
 \end{abstract}
 
-\noindent\textbf{AI Disclosure.} Drafted and verified with assistance from Google Antigravity (\texttt{gemini-helium-high}). All analytic proofs, Lean~4.36.0 modules, and exact computational certificates are independently replayable in the companion MIT repository.
+\noindent\textbf{Companion Repository \& AI Disclosure.} Code, Lean~4.36.0 proofs, certificates, and figure-generation scripts are released under the MIT license at \url{https://github.com/lluiseriksson/burde-moens-dekimpe-f2c-cpa}. Drafted and verified with assistance from Google Antigravity (\texttt{gemini-helium-high}).
 
 \section{Introduction}
 
-Let $K$ be a field and $\g = (V,[\,,\,])$ a Lie algebra over $K$. A \emph{commutative post-Lie algebra structure} (CPA-structure) on $\g$ is a $K$-bilinear product $\cdot : V \times V \to V$ satisfying
+Let $K$ be a field and $\g = (V,[\,,\,])$ a Lie algebra over $K$ (with alternating bracket $[x,x] = 0$ in all characteristics, including $\charK(K) = 2$). A \emph{commutative post-Lie algebra structure} (CPA-structure) on $\g$ is a $K$-bilinear product $\cdot : V \times V \to V$ satisfying
 \begin{align}
 x \cdot y &= y \cdot x, \label{eq:cpa1}\\
 [x,y] \cdot z &= x \cdot (y \cdot z) - y \cdot (x \cdot z), \label{eq:cpa2}\\
 x \cdot [y,z] &= [x \cdot y, z] + [y, x \cdot z], \label{eq:cpa3}
 \end{align}
-for all $x,y,z \in V$ \cite{BM2016,BMD2019}. Writing $L(x)(y) = x \cdot y$, identity \eqref{eq:cpa3} says that $L(x) \in \Der(\g)$, and \eqref{eq:cpa2} says that $L : \g \to \Der(\g)$ is a Lie algebra homomorphism. A CPA-structure is \emph{complete} if every $L(x)$ is nilpotent, and \emph{central} if $\g \cdot \g \subseteq Z(\g)$.
+for all $x,y,z \in V$ \cite{BM2016,BMD2019}. Writing $L(x)(y) = x \cdot y$, identity \eqref{eq:cpa3} says $L(x) \in \Der(\g)$, and \eqref{eq:cpa2} says $L : \g \to \Der(\g)$ is a Lie algebra homomorphism. A CPA-structure is \emph{complete} if every $L(x)$ is nilpotent, and \emph{central} if $\g \cdot \g \subseteq Z(\g)$. Denote by $\CPA(\g)$ the set of all CPA-structures on $\g$, and by $\CPA_{\mathrm{central}}(\g)$ the subset of central ones.
 
-For a nilpotent Lie algebra $\g$, write $\g^1 = \g$ and $\g^{i+1} = [\g, \g^i]$ for the lower central series. A Lie algebra is a \emph{stem} Lie algebra if $Z(\g) \subseteq [\g,\g]$. Burde, Moens, and Dekimpe \cite{BMD2019} (arXiv:1711.01964, November 2017) proved that every CPA-structure on a finite-dimensional stem nilpotent Lie algebra in characteristic zero is complete, and noted that the same proof extends to prime characteristic $p > 2$. On the free-nilpotent Lie algebra $F_{g,c}$ of rank $g \ge 2$ and nilpotency class $c \ge 2$, they showed that $F_{3,c}$ admits only central CPA-structures for all $c \ge 3$ using a Gr\"obner basis computation for $F_{3,3}$ together with a theorem of Remeslennikov and St\"ohr on the equation $[x_1, u] + [x_2, v] = 0$ in free Lie algebras. For $g = 2$, however, that theorem yields no vanishing, because the single equation $[x,u]+[y,v]=0$ admits infinitely many nonzero solutions in the free Lie algebra $F_2 = \mathrm{Lie}(x,y)$. They verified centrality of $F_{2,c}$ computationally for $3 \le c \le 10$ in characteristic zero and posed the following conjecture.
+For a nilpotent Lie algebra $\g$, write $\g^1 = \g$ and $\g^{i+1} = [\g, \g^i]$ for the lower central series. A Lie algebra is a \emph{stem} Lie algebra if $Z(\g) \subseteq [\g,\g]$. In their preprint arXiv:1711.01964 (published as \cite{BMD2019}), Burde, Moens, and Dekimpe proved that every CPA-structure on a finite-dimensional stem nilpotent Lie algebra in characteristic zero is complete (Theorem~3.6 of the preprint), and noted in Remark~3.7 that the same argument extends to prime characteristic $p > 2$. For the free-nilpotent Lie algebra $F_{g,c}$ of rank $g \ge 2$ and nilpotency class $c \ge 2$, they proved that $F_{3,c}$ admits only central CPA-structures for all $c \ge 3$ (Theorem~4.3) using a Gr\"obner basis computation for $F_{3,3}$ (Proposition~4.2) together with a theorem of Remeslennikov and St\"ohr on $[x_1,u]+[x_2,v]=0$ in free Lie algebras, and reduced the case $g \ge 3$ to class~$3$ (Corollary~4.8). For $g = 2$, however, that theorem does not force vanishing because $[x,u]+[y,v]=0$ has infinitely many nonzero solutions in $F_2 = \mathrm{Lie}(x,y)$ (for instance, nonzero scalar multiples of $([[x,y],y], [x,[x,y]])$ in degree~$3$). They verified centrality of $F_{2,c}$ computationally for $3 \le c \le 10$ in characteristic zero and posed Conjecture~4.9: \emph{all CPA-structures on $F_{g,c}$ with $c \ge 3$ and $g \ge 2$ are central.}
 
-\begin{quote}
-\textbf{Conjecture 4.9 of \cite{BMD2019}.} \emph{All CPA-structures on $F_{g,c}$ with $c \ge 3$ and $g \ge 2$ are central.}
-\end{quote}
-
-In this paper we completely resolve the two-generated case $g = 2$ of this conjecture for every nilpotency class $c \ge 3$, and determine its exact modular phase transition across all field characteristics. Our approach bypasses the Remeslennikov and St\"ohr theorem by working directly inside the universal enveloping algebra $U(F_2) \cong K\langle x,y\rangle$.
+In this paper we completely resolve the two-generated case $g = 2$ for every nilpotency class $c \ge 3$ and every field $K$, bypassing the Remeslennikov and St\"ohr theorem by working inside the universal enveloping algebra $U(F_2(K)) \cong K\langle x,y\rangle$.
 
 \begin{theorem}[Main Result]\label{thm:main}
-Let $K$ be any field and let $c \ge 3$ be an integer. Denote by $F_{2,c}(K)$ the two-generated free-nilpotent Lie algebra of nilpotency class $c$ over $K$, with generators $x_1, x_2$.
+Let $K$ be any field, let $c \ge 3$ be an integer, and set $\g = F_{2,c}(K)$, the two-generated free-nilpotent Lie algebra of nilpotency class $c$ over $K$ with generators $x_1, x_2$. For integers $a,b \ge 0$, let $P_{a,b}(x_1,x_2) \in K\langle x_1,x_2\rangle$ denote the sum of all words containing $a$ occurrences of $x_1$ and $b$ occurrences of $x_2$.
 \begin{enumerate}[label=\textup{(\roman*)}]
-\item If $\charK(K) = 0$ or $\charK(K) = 3$, then every CPA-structure on $F_{2,c}(K)$ is central for all $c \ge 3$ (and satisfies $\g \cdot [\g,\g] = 0$).
-\item If $\charK(K) = p \ge 5$, then every CPA-structure on $F_{2,c}(K)$ is central for all $3 \le c \le p$.
-\item If $\charK(K) = p \ge 5$ and $c = p+1$, then the bound in \textup{(ii)} is sharp: the set of all CPA-structures on $F_{2,p+1}(K)$ is a $K$-vector space, every CPA-structure is complete and satisfies $\g \cdot \g \subseteq \g^p$ and $\g \cdot [\g,\g] = 0$, and the quotient space modulo central CPA-structures has exact dimension $p-3$, with basis induced by
+\item If $\charK(K) = 0$ or $\charK(K) = 3$, then every CPA-structure on $\g$ is central for all $c \ge 3$ (and satisfies $\g \cdot [\g,\g] = 0$).
+\item If $\charK(K) = p \ge 5$ and $c \notin \{p^r + 1 : r \ge 1\}$, then every CPA-structure on $\g$ is central (and satisfies $\g \cdot [\g,\g] = 0$).
+\item If $\charK(K) = p \ge 5$ and $c = p^r + 1$ for some integer $r \ge 1$, then $\CPA(\g)$ is a $K$-vector space, every CPA-structure on $\g$ is complete and satisfies $\g \cdot \g \subseteq \g^{p^r}$ and $\g \cdot [\g,\g] = 0$, and the quotient space $\CPA(\g)/\CPA_{\mathrm{central}}(\g)$ has exact dimension $p^{r-1}(p-3)$. Writing $S_{p,r} = \{0,\dots,p^r+2\} \setminus \bigcup_{j=0}^{p^{r-1}}\{jp,jp+1,jp+2\}$ (so $|S_{p,r}| = p^{r-1}(p-3)$), a $K$-basis of $\CPA(\g)/\CPA_{\mathrm{central}}(\g)$ is induced by setting all products involving $[\g,\g]$ to zero and
 \begin{align*}
-x_1 \cdot x_1 &= -P_{p-r,r}(x_1,x_2),\\
-x_1 \cdot x_2 &= x_2 \cdot x_1 = P_{p-r-1,r+1}(x_1,x_2),\\
-x_2 \cdot x_2 &= -P_{p-r-2,r+2}(x_1,x_2)
+x_1 \cdot x_1 &= -P_{p^r - (s-2),\, s-2}(x_1,x_2),\\
+x_1 \cdot x_2 = x_2 \cdot x_1 &= P_{p^r - (s-1),\, s-1}(x_1,x_2),\\
+x_2 \cdot x_2 &= -P_{p^r - s,\, s}(x_1,x_2)
 \end{align*}
-for $1 \le r \le p-3$, and all products involving $[\g,\g]$ equal to zero. Here $P_{a,b}(x_1,x_2) \in K\langle x_1,x_2\rangle$ denotes the sum of all words containing $a$ occurrences of $x_1$ and $b$ occurrences of $x_2$.
-\item If $\charK(K) = 2$, then for every $c \ge 3$ the Lie bracket itself, $x \cdot y = [x,y]$, defines a non-central CPA-structure on $F_{2,c}(K)$. (For $c = 2$, $x \cdot y = [x,y]$ is a central CPA-structure, while non-central and non-complete CPA-structures on $F_{2,2}(K)$ exist as noted in \cite{BMD2019}.)
+for $s \in S_{p,r}$.
+\item If $\charK(K) = 2$, then for every $c \ge 3$ the Lie bracket itself, $x \cdot y = [x,y]$, defines a non-central CPA-structure on $\g$. (For $c = 2$, $x \cdot y = [x,y]$ is central; non-central CPA-structures on $F_{2,2}(K)$ exist over every field $K$ via $e_1 \cdot e_1 = e_2$, $e_1 \cdot e_2 = e_2 \cdot e_2 = 0$, and a non-complete one exists in characteristic~$2$ as in Remark~3.7 of the preprint of \cite{BMD2019}.)
 \end{enumerate}
 \end{theorem}
 
-The case $g \ge 4$ of Conjecture 4.9 of \cite{BMD2019} (which \cite{BMD2019} reduces to the base case $F_{g,3}$) and the existence of non-central CPA-structures on $F_{2,c}(K)$ for $\charK(K) = p \ge 5$ and $c \ge p+2$ remain open and are outside the scope of this paper.
+The higher-rank case $g \ge 4$ of Conjecture~4.9 (reduced to class~$3$ in \cite{BMD2019}) lies outside the scope of this paper; we do not address whether $F_{g,3}$ admits non-central CPA-structures for $g \ge 4$.
 
-Figure~\ref{fig:phase} summarizes the complete phase diagram for $F_{2,c}(K)$.
+Figure~\ref{fig:phase} displays the complete phase diagram for $F_{2,c}(K)$ across $2 \le c \le 13$.
 
 \begin{figure}[htbp]
 \centering
 \includegraphics[width=0.84\textwidth]{../figures/phase_diagram.png}
-\caption{Centrality phase diagram for CPA-structures on $F_{2,c}(K)$ as a function of $\charK(K)$ and nilpotency class $c$ (generated directly from Theorem~\ref{thm:main}). Cells marked \texttt{C} are proved unconditionally central; cells marked \texttt{NC} admit non-central CPA-structures (at $c = 2$ by \cite{BMD2019} Example 3.12 and in characteristic $2$ for $c \ge 3$ by Theorem~\ref{thm:main}(iv)); cells marked \texttt{d=p-3} have exact non-central dimension $p-3$ modulo central structures (Theorem~\ref{thm:main}(iii)); cells marked \texttt{?} are open for $c \ge p+2$, $p \ge 5$.}
+\caption{Complete centrality phase diagram for CPA-structures on $F_{2,c}(K)$ (Theorem~\ref{thm:main}). Cells marked \texttt{C} have $\CPA(F_{2,c}) = \CPA_{\mathrm{central}}(F_{2,c})$; cells marked \texttt{NC} admit non-central CPA-structures (at $c=2$, see the discussion following Example~3.11 of the preprint of \cite{BMD2019}, and in characteristic~$2$ for $c \ge 3$, see Theorem~\ref{thm:main}(iv)); cells marked \texttt{d=p-3} correspond to $c = p + 1$ ($r = 1$), with higher non-central classes at $c = p^r + 1$ ($r \ge 2$) having exact quotient dimension $p^{r-1}(p-3)$.}
 \label{fig:phase}
 \end{figure}
 
 \section{Universal Chain-System Classification in \texorpdfstring{$R\langle x,y\rangle$}{R<x,y>}}
 
-Let $R$ be any commutative ring with $1$, and let $R\langle x,y\rangle$ be the free associative $R$-algebra on two non-commuting indeterminates $x, y$, endowed with the commutator bracket $[a,b] = ab - ba$ and the standard degree grading $R\langle x,y\rangle = \bigoplus_{k \ge 0} R\langle x,y\rangle_k$. Let $\{x,y\}^k$ denote the set of all binary words of length $k$ in $\{x,y\}$. For $w \in \{x,y\}^k$, write $|w|_y$ for the number of occurrences of $y$ in $w$. For integers $a, b \ge 0$, define the symmetric homogeneous word sum
+Let $R$ be any commutative ring with $1$, and let $R\langle x,y\rangle = \bigoplus_{k \ge 0} R\langle x,y\rangle_k$ be the graded free associative $R$-algebra on non-commuting indeterminates $x, y$, with commutator $[a,b] = ab - ba$. Write $\{x,y\}^k$ for the set of binary words of length $k$, and $|w|_y$ for the number of occurrences of $y$ in $w$. For $a, b \ge 0$, set
 \[
 P_{a,b}(x,y) = \sum_{\substack{w \in \{x,y\}^{a+b} \\ |w|_y = b}} w \in R\langle x,y\rangle_{a+b}.
 \]
@@ -114,19 +110,19 @@ f(i+1, wx) &= f(i, yw). \label{eq:ch4}
 \end{definition}
 
 \begin{lemma}[Associative equivalence]\label{lem:equiv}
-Let $R$ be a commutative ring with $1$, $m \ge 1$, and $k \ge 0$. For elements $a_0,\dots,a_{m-1} \in R\langle x,y\rangle_k$, define $f(i,w) \in R$ as the coefficient of $w$ in $a_i$. Then the associative bracket system
+Let $R$ be a commutative ring with $1$, $m \ge 1$, and $k \ge 0$. For $a_0,\dots,a_{m-1} \in R\langle x,y\rangle_k$, let $f(i,w) \in R$ be the coefficient of $w$ in $a_i$. Then the associative bracket system
 \begin{equation}\label{eq:chain-sys}
 [x, a_i] + [y, a_{i+1}] = 0 \qquad (0 \le i \le m-2)
 \end{equation}
-holds in $R\langle x,y\rangle_{k+1}$ if and only if $f$ satisfies the chain condition \eqref{eq:ch1} to \eqref{eq:ch4}.
+holds in $R\langle x,y\rangle_{k+1}$ if and only if $f$ satisfies \eqref{eq:ch1} to \eqref{eq:ch4}.
 \end{lemma}
 
 \begin{proof}
-When $k = 0$, every $a_i$ is a scalar and $[x,a_i] = [y,a_{i+1}] = 0$ identically, matching the vacuous chain condition. For $k \ge 1$, rewrite \eqref{eq:chain-sys} as $x a_i + y a_{i+1} = a_i x + a_{i+1} y$. Every word $u \in \{x,y\}^{k+1}$ has a unique decomposition according to its first and last letters: $u = xwx$, $u = ywy$, $u = xwy$, or $u = ywx$ with $w \in \{x,y\}^{k-1}$. Equating the coefficients of $u$ on both sides in these four disjoint cases gives precisely \eqref{eq:ch1} (coefficient of $xwx$), \eqref{eq:ch2} (coefficient of $ywy$), \eqref{eq:ch3} (coefficient of $xwy$), and \eqref{eq:ch4} (coefficient of $ywx$).
+When $k = 0$, every $a_i$ is central in $R\langle x,y\rangle$, so \eqref{eq:chain-sys} holds identically, matching the vacuous chain condition. For $k \ge 1$, rewrite \eqref{eq:chain-sys} as $x a_i + y a_{i+1} = a_i x + a_{i+1} y$. Each word $u \in \{x,y\}^{k+1}$ decomposes uniquely by its first and last letters into one of $xwx$, $ywy$, $xwy$, or $ywx$ with $w \in \{x,y\}^{k-1}$. Equating coefficients of $u$ on both sides in these four disjoint cases yields exactly \eqref{eq:ch1}, \eqref{eq:ch2}, \eqref{eq:ch3}, and \eqref{eq:ch4}.
 \end{proof}
 
 \begin{theorem}[Universal Chain-System Classification]\label{thm:chain}
-Let $\alpha$ be any set, $m \ge 3$, and $k \ge 0$. A function $f : \{0,\dots,m-1\} \times \{x,y\}^k \to \alpha$ satisfies the chain condition \eqref{eq:ch1} to \eqref{eq:ch4} if and only if there exists a tuple $(c_0,\dots,c_{m+k-1}) \in \alpha^{m+k}$ such that
+Let $\alpha$ be any set, $m \ge 3$, and $k \ge 0$. A function $f : \{0,\dots,m-1\} \times \{x,y\}^k \to \alpha$ satisfies \eqref{eq:ch1} to \eqref{eq:ch4} if and only if there exists a tuple $(c_0,\dots,c_{m+k-1}) \in \alpha^{m+k}$ such that
 \begin{equation}\label{eq:chain-form}
 f(i, w) = c_{i + |w|_y} \qquad \text{for all } 0 \le i \le m-1 \text{ and } w \in \{x,y\}^k.
 \end{equation}
@@ -134,42 +130,47 @@ Moreover, the tuple $(c_0,\dots,c_{m+k-1})$ is uniquely determined by $f$.
 \end{theorem}
 
 \begin{proof}
-The converse is immediate: if $f(i,w) = c_{i+|w|_y}$, then for every $w \in \{x,y\}^{k-1}$ and $0 \le i \le m-2$, both sides of \eqref{eq:ch1} equal $c_{i+|w|_y}$, and both sides of \eqref{eq:ch2}, \eqref{eq:ch3}, and \eqref{eq:ch4} equal $c_{i+1+|w|_y}$. Uniqueness is also immediate, because every index $s \in \{0,\dots,m+k-1\}$ is realized as $i + |w|_y$: take $(i,w) = (s, x^k)$ if $s < m$, and $(i,w) = (m-1, x^{k-t} y^t)$ with $t = s - (m-1) \in \{1,\dots,k\}$ if $s \ge m$.
+\emph{Converse.} If $f(i,w) = c_{i+|w|_y}$, then for every $0 \le i \le m-2$ and $w \in \{x,y\}^{k-1}$: both sides of \eqref{eq:ch1} equal $c_{i+|w|_y}$; both sides of \eqref{eq:ch2} equal $c_{i+2+|w|_y}$; and both sides of \eqref{eq:ch3} and \eqref{eq:ch4} equal $c_{i+1+|w|_y}$.
 
-For necessity, we first upgrade \eqref{eq:ch1} and \eqref{eq:ch2} to hold for all $0 \le i \le m-1$ (this is the only step requiring $m \ge 3$):
+\emph{Uniqueness.} Every index $s \in \{0,\dots,m+k-1\}$ equals $i + |w|_y$ for at least one pair $(i,w)$: take $(s, x^k)$ if $s < m$, and $(m-1, x^{k-t} y^t)$ with $t = s - (m-1) \in \{1,\dots,k\}$ if $s \ge m$.
+
+\emph{Necessity.} If $k = 0$, $\{x,y\}^0 = \{\varepsilon\}$ with $|\varepsilon|_y = 0$, and setting $c_i = f(i,\varepsilon)$ for $0 \le i \le m-1$ gives \eqref{eq:chain-form}. Assume now $k \ge 1$. We first verify that the cyclic shift $f(i, bw) = f(i, wb)$ holds for every coordinate slot $0 \le i \le m-1$, every letter $b \in \{x,y\}$, and every $w \in \{x,y\}^{k-1}$:
 \begin{itemize}
-\item For $i = m-1$ (note $m-2 \ge 1$ since $m \ge 3$): combining \eqref{eq:ch3} at $m-2$, \eqref{eq:ch2} at $m-3$, and \eqref{eq:ch4} at $m-2$ yields
+\item For $b = x$: if $0 \le i \le m-2$, this is \eqref{eq:ch1} at index $i$. If $i = m-1$ (note $m-3 \ge 0$ since $m \ge 3$), combining \eqref{eq:ch3} at $m-2$, \eqref{eq:ch2} at $m-3$, and \eqref{eq:ch4} at $m-2$ gives
 \[
 f(m-1, xw) = f(m-2, wy) = f(m-2, yw) = f(m-1, wx).
 \]
-\item For $i = 0$ (note $1 \le m-2$ since $m \ge 3$): combining \eqref{eq:ch4} at $0$, \eqref{eq:ch1} at $1$, and \eqref{eq:ch3} at $0$ yields
+\item For $b = y$: if $1 \le i \le m-1$, this is \eqref{eq:ch2} at index $i-1$. If $i = 0$ (note $1 \le m-2$ since $m \ge 3$), combining \eqref{eq:ch4} at $0$, \eqref{eq:ch1} at $1$, and \eqref{eq:ch3} at $0$ gives
 \[
 f(0, yw) = f(1, wx) = f(1, xw) = f(0, wy).
 \]
 \end{itemize}
-Thus $f(i, bw) = f(i, wb)$ for every $0 \le i \le m-1$, every letter $b \in \{x,y\}$, and every $w \in \{x,y\}^{k-1}$. Iterating this rule gives \emph{cyclic rotation invariance}:
+Iterating $f(i,bw) = f(i,wb)$ yields \emph{cyclic rotation invariance}: for every $0 \le i \le m-1$ and all words $u, v \in \{x,y\}^*$ with $|uv| = k$,
 \begin{equation}\label{eq:rot}
-f(i, uv) = f(i, vu) \qquad \text{for all } 0 \le i \le m-1 \text{ and } u,v \in \{x,y\}^* \text{ with } |uv| = k.
+f(i, uv) = f(i, vu).
 \end{equation}
-Next, for any $0 \le i \le m-2$ and any split $u y v \in \{x,y\}^k$, applying \eqref{eq:rot}, \eqref{eq:ch4}, \eqref{eq:ch1}, and \eqref{eq:rot} again gives the \emph{single-letter shift rule}:
+Next, for any $0 \le i \le m-2$ and any word $u y v \in \{x,y\}^k$, applying \eqref{eq:rot}, \eqref{eq:ch4}, \eqref{eq:ch1} (with $b = x$ at slot $i+1$), and \eqref{eq:rot} gives the \emph{single-letter shift rule}:
 \begin{equation}\label{eq:flip}
 f(i, u y v) = f(i, y v u) = f(i+1, v u x) = f(i+1, x v u) = f(i+1, u x v).
 \end{equation}
-From \eqref{eq:flip}, we deduce \emph{adjacent transposition invariance}: for all $0 \le i \le m-1$ and $u y x v \in \{x,y\}^k$,
-\[
-f(i, u y x v) = f(i, u x y v).
-\]
-Indeed, if $i \le m-2$, apply \eqref{eq:flip} forward and backward: $f(i, uyxv) = f(i+1, uxxv) = f(i, uxyv)$. If $i = m-1$ (so $i - 1 \ge 0$), apply \eqref{eq:flip} backward and forward: $f(i, uyxv) = f(i-1, uyyv) = f(i, uxyv)$.
+Consequently, for every $0 \le i \le m-1$ and every word $u y x v \in \{x,y\}^k$, we have $f(i, uyxv) = f(i, uxyv)$: if $i \le m-2$, apply \eqref{eq:flip} forward and backward to get $f(i,uyxv) = f(i+1,uxxv) = f(i,uxyv)$; if $i = m-1$ (so $i-1 \ge 0$), apply \eqref{eq:flip} backward and forward to get $f(i,uyxv) = f(i-1,uyyv) = f(i,uxyv)$.
 
-Repeatedly moving every $y$ to the right past adjacent $x$'s yields the normal form $f(i,w) = f(i, x^{k-t} y^t)$ where $t = |w|_y$. Finally, applying \eqref{eq:flip} $t$ times shifts $f(i, x^{k-t} y^t)$ to $f(i+t, x^k)$ if $i+t < m$, or to $f(m-1, x^{k-(i+t-m+1)} y^{i+t-m+1})$ if $i+t \ge m$. Defining $c_s$ by these two values gives \eqref{eq:chain-form}.
+Repeatedly moving every $y$ rightward past adjacent $x$'s yields the normal form $f(i,w) = f(i, x^{k-t} y^t)$ where $t = |w|_y$. Now apply \eqref{eq:flip} exactly $\min(t,\, m-1-i)$ times, each step replacing one $y$ by $x$ and incrementing the coordinate slot by $1$:
+\[
+f(i, x^{k-t} y^t) = \begin{cases}
+f(i+t, x^k) & \text{if } i + t < m,\\
+f\bigl(m-1,\, x^{k - (i+t-(m-1))} y^{i+t-(m-1)}\bigr) & \text{if } i + t \ge m.
+\end{cases}
+\]
+Defining $c_s = f(s, x^k)$ for $0 \le s < m$ and $c_s = f(m-1, x^{k-(s-(m-1))} y^{s-(m-1)})$ for $m \le s \le m+k-1$ yields \eqref{eq:chain-form}.
 \end{proof}
 
 \begin{corollary}[Associative Chain Solution]\label{cor:assoc}
-For any commutative ring $R$ with $1$, any $m \ge 3$, and any $k \ge 0$, every solution $(a_0,\dots,a_{m-1}) \in (R\langle x,y\rangle_k)^m$ of \eqref{eq:chain-sys} is uniquely of the form
+For any commutative ring $R$ with $1$, any $m \ge 3$, and any $k \ge 0$, the $R$-module of solutions $(a_0,\dots,a_{m-1}) \in (R\langle x,y\rangle_k)^m$ to \eqref{eq:chain-sys} is isomorphic to $R^{m+k}$ via
 \[
-a_i = \sum_{t=0}^k c_{i+t} P_{k-t,t}(x,y) \qquad (0 \le i \le m-1)
+(c_0,\dots,c_{m+k-1}) \longmapsto \Bigl(\sum_{t=0}^k c_{i+t} P_{k-t,t}(x,y)\Bigr)_{i=0}^{m-1}.
 \]
-for scalars $c_0,\dots,c_{m+k-1} \in R$. In particular, the solution space is a free $R$-module of exact rank $m + k$.
+In particular, whenever $R \ne 0$, it is a free $R$-module of exact rank $m + k$.
 \end{corollary}
 
 \begin{proof}
@@ -177,12 +178,12 @@ Immediate from Lemma~\ref{lem:equiv} and Theorem~\ref{thm:chain}, since $\sum_{w
 \end{proof}
 
 \begin{remark}
-The hypothesis $m \ge 3$ is sharp: for $m = 2$, the single equation $[x, a_0] + [y, a_1] = 0$ has solutions in the free Lie algebra $F_2$ (such as $(a_0, a_1) = ([[x,y], y], [x, [x,y]])$ at $k = 3$) that do not lie in the span of the symmetric sums $P_{k-t,t}$.
+The hypothesis $m \ge 3$ is sharp: for $m = 2$, the pair $(a_0, a_1) = (yxy, xyx)$ satisfies $[x,a_0]+[y,a_1]=0$ in $R\langle x,y\rangle_4$ over every nonzero commutative ring $R$ without lying in $\spn_R\{P_{3-t,t}\}$. In the free Lie algebra $F_2(K)$ with $\charK(K) \ne 3$, the pair $([[x,y],y], [x,[x,y]])$ provides a degree-$3$ Lie counterexample (in characteristic~$3$, it coincides with $(P_{1,2}, P_{2,1})$).
 \end{remark}
 
 \section{Exact Coproduct Formula and Free-Lie Classification}
 
-Let $K$ be any field, and equip the universal enveloping algebra $U(F_2(K)) \cong K\langle x,y\rangle$ with its standard cocommutative unshuffle coproduct $\Delta : K\langle x,y\rangle \to K\langle x,y\rangle \otimes_K K\langle x,y\rangle$, the unique $K$-algebra homomorphism satisfying $\Delta(x) = x \otimes 1 + 1 \otimes x$ and $\Delta(y) = y \otimes 1 + 1 \otimes y$. Every element $a$ of the free Lie algebra $F_2(K) \subseteq K\langle x,y\rangle$ is \emph{primitive}, meaning $\Delta(a) = a \otimes 1 + 1 \otimes a$ (the generators $x,y$ are primitive, and the commutator of two primitive elements is primitive).
+Let $K$ be any field, and equip $U(F_2(K)) \cong K\langle x,y\rangle$ with its standard cocommutative unshuffle coproduct $\Delta : K\langle x,y\rangle \to K\langle x,y\rangle \otimes_K K\langle x,y\rangle$, the unique $K$-algebra homomorphism with $\Delta(x) = x \otimes 1 + 1 \otimes x$ and $\Delta(y) = y \otimes 1 + 1 \otimes y$. Every element $a \in F_2(K) \subseteq K\langle x,y\rangle$ is \emph{primitive}: $\Delta(a) = a \otimes 1 + 1 \otimes a$.
 
 \begin{lemma}[Exact Unshuffle Coproduct of $P_{k-t,t}$]\label{lem:coprod}
 For all integers $k \ge 0$ and $0 \le t \le k$,
@@ -192,7 +193,7 @@ For all integers $k \ge 0$ and $0 \le t \le k$,
 \end{lemma}
 
 \begin{proof}
-For each word $w = b_1 \cdots b_k \in \{x,y\}^k$, expanding $\Delta(w) = \prod_{j=1}^k (b_j \otimes 1 + 1 \otimes b_j)$ sums over all subsets $S \subseteq \{1,\dots,k\}$: the subword $w|_S$ formed by positions in $S$ goes to the left tensor factor, and the complementary subword $w|_{\bar S}$ goes to the right tensor factor. Fix any pair $(w_1, w_2)$ with $|w_1| = d$, $|w_2| = k - d$, and $|w_1|_y + |w_2|_y = t$. Each subset $S \subseteq \{1,\dots,k\}$ of size $d$ uniquely determines a single word $w \in \{x,y\}^k$ such that $w|_S = w_1$ and $w|_{\bar S} = w_2$; this word satisfies $|w|_y = |w_1|_y + |w_2|_y = t$, so it appears in $P_{k-t,t}$ with coefficient $1$. Since there are exactly $\binom{k}{d}$ subsets $S \subseteq \{1,\dots,k\}$ of size $d$, the coefficient of $w_1 \otimes w_2$ in $\Delta(P_{k-t,t})$ is $\binom{k}{d}$.
+Expanding $\Delta(w) = \prod_{j=1}^k (b_j \otimes 1 + 1 \otimes b_j)$ for $w = b_1 \cdots b_k \in \{x,y\}^k$ sums over all subsets $S \subseteq \{1,\dots,k\}$, placing $w|_S$ on the left and $w|_{\bar S}$ on the right. Fix any pair $(w_1, w_2)$ with $|w_1| = d$, $|w_2| = k - d$, and $|w_1|_y + |w_2|_y = t$. Each subset $S \subseteq \{1,\dots,k\}$ of size $d$ uniquely determines a single word $w \in \{x,y\}^k$ with $w|_S = w_1$ and $w|_{\bar S} = w_2$; since $|w|_y = |w_1|_y + |w_2|_y = t$, this word occurs in $P_{k-t,t}$ with coefficient $1$. As there are $\binom{k}{d}$ such subsets $S$, the coefficient of $w_1 \otimes w_2$ in $\Delta(P_{k-t,t})$ is $\binom{k}{d}$.
 \end{proof}
 
 \begin{lemma}[Membership of $P_{p^r - t, t}$ in $F_2(K)$]\label{lem:p-member}
@@ -200,182 +201,210 @@ Let $K$ be a field of prime characteristic $p$, let $r \ge 1$, and let $0 \le t 
 \end{lemma}
 
 \begin{proof}
-Let $\mathcal{B}$ be a totally ordered homogeneous $K$-basis of $F_2(K)$ (for instance, the Lyndon basis \cite{Reu1993}). By the Poincar\'e-Birkhoff-Witt (PBW) theorem for $U(F_2(K)) \cong K\langle x,y\rangle$, the ordered monomials $b_1^{e_1} \cdots b_s^{e_s}$ ($b_1 < \dots < b_s$ in $\mathcal{B}$, $e_i \ge 0$) form a $K$-basis of $K\langle x,y\rangle$. In particular, the subset $\{b^{p^j} : b \in \mathcal{B}, \, j \ge 0\}$ consists of distinct PBW basis elements and is $K$-linearly independent, with $F_2(K) = \spn_K \{b^{p^0} : b \in \mathcal{B}\}$.
+Let $\mathcal{B}$ be a totally ordered homogeneous $K$-basis of $F_2(K)$ (e.g., the Lyndon basis \cite{Reu1993}). By the Poincar\'e-Birkhoff-Witt (PBW) theorem for $U(F_2(K)) \cong K\langle x,y\rangle$, the unit $1$ together with all ordered monomials $b_1^{e_1} \cdots b_n^{e_n}$ ($n \ge 1$, $b_1 < \dots < b_n$ in $\mathcal{B}$, $e_i \ge 1$) form a $K$-basis of $K\langle x,y\rangle$. In particular, $\{b^{p^j} : b \in \mathcal{B},\, j \ge 0\}$ consists of distinct PBW basis elements and is $K$-linearly independent, with $F_2(K) = \spn_K\{b^{p^0} : b \in \mathcal{B}\}$.
 
-Set $L' = \spn_K \{b^{p^j} : b \in \mathcal{B}, \, j \ge 0\} \subseteq K\langle x,y\rangle$. We first verify that $[L', L'] \subseteq F_2(K)$. In any associative $K$-algebra of characteristic $p$, left and right multiplication by $u$ commute, so $\ad(u^p) = L_u^p - R_u^p = (L_u - R_u)^p = \ad(u)^p$, and inductively $\ad(u^{p^j}) = \ad(u)^{p^j}$. For $u, v \in F_2(K)$ and $j, \ell \ge 0$: if $j = \ell = 0$, then $[u,v] \in F_2(K)$; if $j = 0, \ell \ge 1$, then $[u, v^{p^\ell}] = -\ad(v)^{p^\ell}(u) \in F_2(K)$; if $j \ge 1, \ell = 0$, then $[u^{p^j}, v] = \ad(u)^{p^j}(v) \in F_2(K)$; if $j, \ell \ge 1$, then $[u^{p^j}, v^{p^\ell}] = \ad(u)^{p^j - 1}([u, v^{p^\ell}]) \in F_2(K)$ by the case $(0,\ell)$. Hence $[L', L'] \subseteq F_2(K)$.
+Set $L' = \spn_K\{b^{p^j} : b \in \mathcal{B},\, j \ge 0\}$. In any associative $K$-algebra of characteristic $p$, $\ad(u^p) = L_u^p - R_u^p = (L_u - R_u)^p = \ad(u)^p$, and inductively $\ad(u^{p^j}) = \ad(u)^{p^j}$. For $u, v \in F_2(K)$ and $j, \ell \ge 0$: if $j = \ell = 0$, $[u,v] \in F_2(K)$; if $j = 0, \ell \ge 1$, $[u, v^{p^\ell}] = -\ad(v)^{p^\ell}(u) \in F_2(K)$; if $j \ge 1, \ell = 0$, $[u^{p^j}, v] = \ad(u)^{p^j}(v) \in F_2(K)$; if $j, \ell \ge 1$, $[u^{p^j}, v^{p^\ell}] = \ad(u)^{p^j - 1}([u, v^{p^\ell}]) \in F_2(K)$. Hence $[L', L'] \subseteq F_2(K)$.
 
 By Jacobson's formula \cite{Jac1962}, for any $a, b \in L'$,
 \[
 (a + b)^p = a^p + b^p + \sum_{i=1}^{p-1} s_i(a,b),
 \]
-where each $s_i(a,b)$ is a $K$-linear combination of iterated Lie brackets of length $p \ge 2$ in $a$ and $b$, explicitly determined by $i \, s_i(a,b) = [\lambda^{i-1}] \ad(\lambda a + b)^{p-1}(a)$. Since $[L', L'] \subseteq F_2(K)$, every $s_i(a,b)$ lies in $F_2(K)$, so $(a+b)^p \equiv a^p + b^p \pmod{F_2(K)}$. By induction on the number of terms, for any finite sum $a = \sum_u \lambda_u b_u^{p^{j_u}} \in L'$ with distinct pairs $(b_u, j_u)$, we have
+where each $s_i(a,b)$ is a $K$-linear combination of iterated Lie brackets of length $p \ge 2$ in $a, b$, determined by $i\,s_i(a,b) = [\lambda^{i-1}]\ad(\lambda a + b)^{p-1}(a)$. Since $[L', L'] \subseteq F_2(K)$, every $s_i(a,b) \in F_2(K)$, so $(a+b)^p \equiv a^p + b^p \pmod{F_2(K)}$. By induction on the number of terms, for any finite sum $a = \sum_u \lambda_u b_u^{p^{j_u}} \in L'$ with distinct pairs $(b_u, j_u)$,
 \[
 a^p \equiv \sum_u \lambda_u^p b_u^{p^{j_u + 1}} \pmod{F_2(K)}.
 \]
-Thus $L'$ is closed under the $p$-th power map. Moreover, since the elements $b_u^{p^{j_u + 1}}$ ($j_u + 1 \ge 1$) are linearly independent modulo $F_2(K) = \spn_K\{b^{p^0}\}$, we have $a^p \in F_2(K)$ if and only if $\lambda_u^p = 0$ for all $u$, i.e., $a = 0$.
+Thus $L'$ is closed under $p$-th powers. Moreover, since $\{b_u^{p^{j_u+1}}\}$ ($j_u + 1 \ge 1$) is linearly independent modulo $F_2(K) = \spn_K\{b^{p^0}\}$, we have $a^p \in F_2(K)$ if and only if $\lambda_u^p = 0$ for all $u$, i.e., $a = 0$.
 
-We now prove by induction on $r \ge 0$ that $P_{p^r - t, t} \in L'$ for all $0 \le t \le p^r$, and for $r \ge 1$, that $P_{p^r - t, t} \in F_2(K)$ if and only if $p \nmid t$. For $r = 0$, $P_{1,0} = x$ and $P_{0,1} = y$ lie in $F_2(K) \subseteq L'$. For $r \ge 1$, using the induction hypothesis that each $P_{p^{r-1}-s, s} \in L'$, we expand
+We prove by induction on $r \ge 0$ that $P_{p^r - t, t} \in L'$ for all $0 \le t \le p^r$, and for $r \ge 1$, that $P_{p^r - t, t} \in F_2(K)$ iff $p \nmid t$. For $r = 0$, $P_{1,0} = x, P_{0,1} = y \in F_2(K) \subseteq L'$. For $r \ge 1$, by induction every $P_{p^{r-1}-q,q} \in L'$, so
 \[
-\sum_{t=0}^{p^r} P_{p^r - t, t} = (x + y)^{p^r} = \Bigl(\sum_{s=0}^{p^{r-1}} P_{p^{r-1}-s, s}\Bigr)^p = \sum_{s=0}^{p^{r-1}} \bigl(P_{p^{r-1}-s, s}\bigr)^p + f
+\sum_{t=0}^{p^r} P_{p^r - t, t} = (x+y)^{p^r} = \Bigl(\sum_{q=0}^{p^{r-1}} P_{p^{r-1}-q, q}\Bigr)^p = \sum_{q=0}^{p^{r-1}} (P_{p^{r-1}-q, q})^p + f
 \]
-for some $f \in F_2(K)$. Since $F_2(K)$ is homogeneous with respect to the $(\deg_x, \deg_y)$-bigrading, projecting onto bidegree $(p^r - t, t)$ gives $f_{p^r - t, t} \in F_2(K)$ and:
+for some $f \in F_2(K)$. Since $F_2(K)$ is bigraded by $(\deg_x, \deg_y)$, projecting onto bidegree $(p^r - t, t)$ gives $f_{p^r-t,t} \in F_2(K)$ and:
 \begin{itemize}
-\item If $p \nmid t$, then $P_{p^r - t, t} = f_{p^r - t, t} \in F_2(K) \subseteq L'$.
-\item If $p \mid t$, write $t = ps$ ($0 \le s \le p^{r-1}$). Then $P_{p^r - t, t} = (P_{p^{r-1}-s, s})^p + f_{p^r - t, t} \in L'$. Since $P_{p^{r-1}-s, s} \ne 0$ (it contains the word $x^{p^{r-1}-s} y^s$ with coefficient $1$), our PBW criterion gives $(P_{p^{r-1}-s, s})^p \notin F_2(K)$, and therefore $P_{p^r - t, t} \notin F_2(K)$.
+\item if $p \nmid t$, then $P_{p^r - t, t} = f_{p^r - t, t} \in F_2(K) \subseteq L'$;
+\item if $p \mid t$, write $t = pq$ ($0 \le q \le p^{r-1}$); then $P_{p^r - t, t} = (P_{p^{r-1}-q,q})^p + f_{p^r - t, t} \in L'$, and since $P_{p^{r-1}-q,q} \ne 0$ (coefficient of $x^{p^{r-1}-q} y^q$ is $1$), our PBW criterion gives $(P_{p^{r-1}-q,q})^p \notin F_2(K)$, so $P_{p^r - t, t} \notin F_2(K)$.
 \end{itemize}
 This completes the induction.
 \end{proof}
 
+\begin{lemma}[Word-matching annihilation]\label{lem:word-match}
+Let $K$ be any field, $k \ge 3$, and $a = \sum_{t=1}^{k-1} \alpha_t P_{k-t,t}(x,y) \in K\langle x,y\rangle_k$. If $[a, [x,y]] = 0$ in $K\langle x,y\rangle_{k+2}$, then $a = 0$.
+\end{lemma}
+
+\begin{proof}
+Write $[a, [x,y]] = a xy - a yx - xy a + yx a$.
+\begin{itemize}
+\item For each $1 \le t \le k-2$, consider the word $u_t = x^{k-t} y^t x y \in \{x,y\}^{k+2}$. Since $k - t \ge 2$, $u_t$ starts with $x^2 \notin \{xy, yx\}$, so neither $xya$ nor $yxa$ contributes to $u_t$. Since $u_t$ ends with $xy \ne yx$, $ayx$ does not contribute either. The unique term contributing to $u_t$ is $axy$, giving coefficient $+\alpha_t = 0$.
+\item For $t = k-1$, since $k - 1 \ge 2$, consider $u_{k-1} = y^{k-1} x y x \in \{x,y\}^{k+2}$. It starts with $y^2 \notin \{xy, yx\}$ and ends with $yx \ne xy$, so the unique term contributing to $u_{k-1}$ is $-ayx$, giving coefficient $-\alpha_{k-1} = 0$.
+\end{itemize}
+Hence $\alpha_t = 0$ for all $1 \le t \le k-1$, so $a = 0$.
+\end{proof}
+
 \begin{theorem}[Free-Lie Chain Vanishing and Modular Solutions]\label{thm:lie-chain}
-Let $K$ be any field, $k \ge 2$ an integer, and let $a_0, a_1, a_2 \in (F_2(K))_k$ satisfy
+Let $K$ be any field, $k \ge 2$ an integer, and let $\mathcal{S}_k(K)$ denote the $K$-vector space of all triples $(a_0, a_1, a_2) \in ((F_2(K))_k)^3$ satisfying
 \begin{equation}\label{eq:lie-chain}
 [x, a_0] + [y, a_1] = 0, \qquad [x, a_1] + [y, a_2] = 0.
 \end{equation}
 \begin{enumerate}[label=\textup{(\roman*)}]
-\item If $\charK(K) = 0$, or if $\charK(K) = 3$, or if $\charK(K) = p \ge 5$ and $k$ is not a power of $p$, then $a_0 = a_1 = a_2 = 0$.
-\item If $\charK(K) = p \ge 5$ and $k = p$, then the solution space of \eqref{eq:lie-chain} in $((F_2(K))_p)^3$ has exact dimension $p - 3$, with basis
+\item If $\charK(K) = 0$, or if $\charK(K) = 3$, or if $\charK(K) = p \ge 5$ and $k$ is not a power of $p$, then $\mathcal{S}_k(K) = \{0\}$.
+\item If $\charK(K) = p \ge 5$ and $k = p^r$ ($r \ge 1$), set
 \[
-\bigl(P_{p-r-2, r+2},\; P_{p-r-1, r+1},\; P_{p-r, r}\bigr) \qquad (1 \le r \le p - 3).
+S_{p,r} = \{0,\dots,p^r + 2\} \setminus \bigcup_{j=0}^{p^{r-1}} \{jp,\, jp+1,\, jp+2\}.
+\]
+Then $\dim_K \mathcal{S}_{p^r}(K) = |S_{p,r}| = p^{r-1}(p-3)$, with $K$-basis given by the triples
+\[
+\bigl(P_{p^r - s,\, s},\; P_{p^r - (s-1),\, s-1},\; P_{p^r - (s-2),\, s-2}\bigr) \qquad (s \in S_{p,r}).
 \]
 \end{enumerate}
 \end{theorem}
 
 \begin{proof}
-Embed $F_2(K) \hookrightarrow K\langle x,y\rangle$. By Corollary~\ref{cor:assoc} (with $m = 3$), there exist unique scalars $c_0, \dots, c_{k+2} \in K$ such that
-\[
-a_i = \sum_{t=0}^k c_{i+t} P_{k-t, t}(x,y) \qquad (i \in \{0,1,2\}).
-\]
-Since each $a_i \in F_2(K)$ is primitive, $\Delta(a_i) - a_i \otimes 1 - 1 \otimes a_i = 0$. By Lemma~\ref{lem:coprod}, for every $1 \le d \le k-1$ and every $0 \le t \le k$, the coefficient of any pair $w_1 \otimes w_2$ with $|w_1| = d$ and $|w_1|_y + |w_2|_y = t$ equals $c_{i+t} \binom{k}{d}$. Hence
+Embed $F_2(K) \hookrightarrow K\langle x,y\rangle$. By Corollary~\ref{cor:assoc} (with $m = 3$), every associative solution in $(K\langle x,y\rangle_k)^3$ is uniquely of the form $a_i = \sum_{t=0}^k c_{i+t} P_{k-t,t}(x,y)$ ($i \in \{0,1,2\}$) for $(c_0,\dots,c_{k+2}) \in K^{k+3}$.
+
+If $(a_0, a_1, a_2) \in \mathcal{S}_k(K)$, each $a_i$ is primitive: $\Delta(a_i) - a_i \otimes 1 - 1 \otimes a_i = 0$. By Lemma~\ref{lem:coprod}, for every $1 \le d \le k-1$ and every $0 \le t \le k$, pick any pair $(w_1, w_2)$ with $|w_1| = d$, $|w_2| = k - d$, and $|w_1|_y + |w_2|_y = t$ (which exists since $0 \le t \le k$); the coefficient of $w_1 \otimes w_2$ in $\Delta(a_i)$ is $c_{i+t} \binom{k}{d}$. Hence
 \begin{equation}\label{eq:binom-kill}
 c_s \binom{k}{d} = 0 \quad \text{in } K \qquad \text{for all } 0 \le s \le k+2 \text{ and } 1 \le d \le k-1.
 \end{equation}
-If $\charK(K) = 0$, take $d = 1$: $\binom{k}{1} = k \ne 0$, so $c_s = 0$ for all $s$, giving $a_0 = a_1 = a_2 = 0$.
+If $\charK(K) = 0$, take $d = 1$: $\binom{k}{1} = k \ne 0$, forcing $c_s = 0$ for all $s$.
 
-Now assume $\charK(K) = p > 0$. If $k$ is not a power of $p$, write $k = p^e q$ with $e \ge 0$, $p \nmid q$, and $q \ge 2$. Then $d = p^e$ satisfies $1 \le d \le k-1$, and by Lucas's theorem $\binom{k}{p^e} \equiv q \not\equiv 0 \pmod{p}$. Thus \eqref{eq:binom-kill} forces $c_s = 0$ for all $s$.
+Assume $\charK(K) = p > 0$. If $k$ is not a power of $p$, write $k = p^e q$ with $e \ge 0$, $p \nmid q$, and $q \ge 2$. Then $1 \le p^e \le k-1$, and by Lucas's theorem $\binom{k}{p^e} \equiv q \not\equiv 0 \pmod p$, so \eqref{eq:binom-kill} forces $c_s = 0$ for all $s$.
 
-Finally, suppose $k = p^r$ with $r \ge 1$. Because $F_2(K)$ is bigraded by $(\deg_x, \deg_y)$, the element $a_i = \sum_{t=0}^{p^r} c_{i+t} P_{p^r - t, t}$ lies in $F_2(K)$ if and only if for every $0 \le t \le p^r$ with $c_{i+t} \ne 0$, we have $P_{p^r - t, t} \in F_2(K)$. By Lemma~\ref{lem:p-member}, this forces
+Now suppose $k = p^r$ ($r \ge 1$). Because $F_2(K)$ is bigraded by $(\deg_x, \deg_y)$, each $a_i = \sum_{t=0}^{p^r} c_{i+t} P_{p^r - t, t}$ lies in $F_2(K)$ if and only if $P_{p^r - t, t} \in F_2(K)$ whenever $c_{i+t} \ne 0$. By Lemma~\ref{lem:p-member}, this holds if and only if
 \[
 c_{i+t} = 0 \qquad \text{for all } i \in \{0,1,2\} \text{ and all } 0 \le t \le p^r \text{ with } p \mid t.
 \]
-If $p = 3$, consider any $s \in \{0,\dots,3^r + 2\}$:
+Writing $t = jp$ with $0 \le j \le p^{r-1}$, the eliminated indices in $\{0,\dots,p^r+2\}$ are precisely $\bigcup_{j=0}^{p^{r-1}} \{jp, jp+1, jp+2\}$.
 \begin{itemize}
-\item If $s \in \{0,1,2\}$, pick $i = s$ and $t = 0$ (since $3 \mid 0$), so $c_s = 0$.
-\item If $s \in \{3^r, 3^r+1, 3^r+2\}$, pick $i = s - 3^r \in \{0,1,2\}$ and $t = 3^r$ (since $3 \mid 3^r$), so $c_s = 0$.
-\item If $3 \le s \le 3^r - 1$, then $s - 2, s - 1, s$ all lie in $\{1,\dots,3^r - 1\}$, and among any three consecutive integers at least one is divisible by $3$; choosing $i \in \{0,1,2\}$ with $3 \mid (s - i)$ gives $c_s = 0$.
+\item For $p = 3$, consecutive triples $\{3j, 3j+1, 3j+2\}$ ($0 \le j \le 3^{r-1}$) cover all of $\{0,\dots,3^r + 2\}$, forcing $c_s = 0$ for every $s$, so $\mathcal{S}_{3^r}(K) = \{0\}$.
+\item For $p \ge 5$, the $p^{r-1} + 1$ triples $\{jp, jp+1, jp+2\}$ are pairwise disjoint (since $(j+1)p - (jp+2) = p - 2 \ge 3 > 0$), so exactly
+\[
+|S_{p,r}| = (p^r + 3) - 3(p^{r-1} + 1) = p^{r-1}(p - 3)
+\]
+scalars $c_s$ ($s \in S_{p,r}$) remain unconstrained. For each $s \in S_{p,r}$, we have $3 \le s \le p^r - 1$ and $p \nmid s, s-1, s-2$, so setting $c_s = 1$ (others $0$) gives $(P_{p^r-s,s}, P_{p^r-(s-1),s-1}, P_{p^r-(s-2),s-2}) \in ((F_2(K))_{p^r})^3$ by Lemma~\ref{lem:p-member}, satisfying \eqref{eq:lie-chain} by Corollary~\ref{cor:assoc}. Uniqueness in Corollary~\ref{cor:assoc} implies that these $p^{r-1}(p-3)$ triples form a $K$-basis of $\mathcal{S}_{p^r}(K)$. \qedhere
 \end{itemize}
-Hence $c_s = 0$ for all $0 \le s \le 3^r + 2$, proving $a_0 = a_1 = a_2 = 0$ when $\charK(K) = 3$.
-
-For $\charK(K) = p \ge 5$ and $k = p$ ($r = 1$), the only multiples of $p$ in $\{0,\dots,p\}$ are $0$ and $p$. Therefore $c_{i+t} = 0$ for $i \in \{0,1,2\}$ and $t \in \{0,p\}$, which eliminates precisely the six scalars $c_0, c_1, c_2, c_p, c_{p+1}, c_{p+2}$ and leaves the $(p+3) - 6 = p - 3$ free scalars $c_3, c_4, \dots, c_{p-1}$. Setting $c_{r+2} = 1$ (with all other $c_s = 0$) for $1 \le r \le p - 3$ gives $a_0 = P_{p-r-2, r+2}$, $a_1 = P_{p-r-1, r+1}$, and $a_2 = P_{p-r, r}$; all three belong to $(F_2(K))_p$ by Lemma~\ref{lem:p-member} (since $r, r+1, r+2 \in \{1,\dots,p-1\}$ are not divisible by $p$). By uniqueness in Corollary~\ref{cor:assoc}, these $p-3$ triples form a $K$-basis of the solution space.
 \end{proof}
 
 \section{Base Case \texorpdfstring{$F_{2,3}(K)$}{F(2,3)(K)} and Proof of Theorem~\ref{thm:main}}
 
-We first record a self-contained proof of the base case $F_{2,3}(K)$ valid over every field $K$ with $\charK(K) \ne 2$.
+We first record the characteristic-independent graded structure of $F_{2,c}(K)$ and verify the base case $c = 3$ for $\charK(K) \ne 2$.
+
+\begin{lemma}[Grading and center of $F_{2,c}(K)$]\label{lem:center}
+For any field $K$ and any $c \ge 2$, the free-nilpotent Lie algebra $\g = F_{2,c}(K) = F_2(K)/\bigoplus_{k > c} (F_2(K))_k$ satisfies $\g^k / \g^{k+1} \cong (F_2(K))_k$ for $1 \le k \le c$ and $Z(\g) = \g^c = (F_2(K))_c$.
+\end{lemma}
+
+\begin{proof}
+The graded-quotient identification holds immediately from the homogeneous presentation of $F_{2,c}(K)$ since $\g^k = \bigoplus_{j=k}^c (F_2(K))_j$. Clearly $\g^c \subseteq Z(\g)$. Conversely, if $z = \sum_{k=1}^{c-1} z_k \in Z(\g)$ with $z_k \in (F_2(K))_k$, then $[x_1, z_k] = [x_2, z_k] = 0$ in $(F_2(K))_{k+1}$ for each $1 \le k \le c-1$. For $k = 1$, writing $z_1 = \alpha x_1 + \beta x_2$, $[x_1, z_1] = \beta[x_1,x_2] = 0$ and $[x_2, z_1] = -\alpha[x_1,x_2] = 0$ give $\alpha = \beta = 0$. For $k \ge 2$, embed $F_2(K) \hookrightarrow K\langle x_1, x_2\rangle$. Every commutator $ab - ba$ of homogeneous elements of positive degree has zero coefficient on $x_1^k$, so no nonzero $z_k \in (F_2(K))_k$ contains $x_1^k$. If $z_k \ne 0$, choose a word $w$ in its support maximizing the length $\ell \in \{0,\dots,k-1\}$ of its leading run of $x_1$'s. Then $x_1 w$ has leading $x_1$-run of length $\ell + 1$ and occurs in $x_1 z_k$ with nonzero coefficient, whereas every word $u x_1$ in $z_k x_1$ has leading $x_1$-run of length at most $\ell$ (as $u \ne x_1^k$). Hence $[x_1, z_k] = x_1 z_k - z_k x_1 \ne 0$, a contradiction.
+\end{proof}
 
 \begin{proposition}[Base case $c = 3$, $\charK(K) \ne 2$]\label{prop:f23}
 Let $K$ be any field with $\charK(K) \ne 2$. Then every CPA-structure on $F_{2,3}(K)$ is central.
 \end{proposition}
 
 \begin{proof}
-Let $\g = F_{2,3}(K)$ have standard Hall basis $(e_1, e_2, e_3, e_4, e_5)$ with nonzero brackets $[e_1, e_2] = e_3$, $[e_1, e_3] = e_4$, and $[e_2, e_3] = e_5$. Note that $Z(\g) = \g^3 = \spn(e_4, e_5) \subseteq \g^2 = [\g,\g]$, so $\g$ is a stem nilpotent Lie algebra. By \cite[Theorem 3.2 and Remark]{BMD2019} (after extending scalars to $\overline{K}$), every CPA-structure on $\g$ is complete, i.e., every $L(x)$ is nilpotent. (The weight-space decomposition under the nilpotent derivation algebra $L(\g)$ holds over any algebraically closed field \cite{Jac1962}, and the only characteristic restriction in the proof of \cite[Theorem 3.2]{BMD2019} is $-\alpha \ne \alpha$, i.e., $\charK(K) \ne 2$.)
+Let $\g = F_{2,3}(K)$ have standard Hall basis $(e_1, e_2, e_3, e_4, e_5)$ with nonzero brackets $[e_1, e_2] = e_3$, $[e_1, e_3] = e_4$, and $[e_2, e_3] = e_5$. By Lemma~\ref{lem:center}, $Z(\g) = \g^3 = \spn(e_4, e_5) \subseteq \g^2 = [\g,\g]$, so $\g$ is a stem nilpotent Lie algebra. Extending scalars to $\overline{K}$ and applying the completeness theorem for stem nilpotent Lie algebras (\cite{BMD2019}, preprint Theorem~3.6 and Remark~3.7, valid whenever $\charK(K) \ne 2$), every $L(x)$ is nilpotent. (The argument below is self-contained modulo this completeness theorem.)
 
-Since $\g \cdot [\g,\g] \subseteq [\g,\g]$ by \eqref{eq:cpa3}, the CPA-product induces a commutative bilinear product $*$ on the $2$-dimensional quotient $V = \g / \g^2$. By \eqref{eq:cpa2} and $[\g,\g] \cdot \g \subseteq \g^2$, we have $x*(y*z) = y*(x*z)$, which with commutativity gives associativity of $(V,*)$. Every left multiplication operator $L_*(v)$ on $V$ is nilpotent, hence satisfies $L_*(v)^2 = 0$ by the Cayley-Hamilton theorem. We consider two cases.
+Since $\g \cdot [\g,\g] \subseteq [\g,\g]$ by \eqref{eq:cpa3}, the product induces a commutative product $*$ on the $2$-dimensional quotient $V = \g/\g^2$. By \eqref{eq:cpa2} and $[\g,\g] \cdot \g \subseteq \g^2$, we have $x*(y*z) = y*(x*z)$, which with commutativity makes $(V,*)$ associative. Every operator $L_*(v)$ on $V$ is nilpotent, hence satisfies $L_*(v)^2 = 0$ by the Cayley-Hamilton theorem.
 
 \medskip
 \noindent\textbf{Case A: $V * V = 0$.}
-Then $e_i \cdot e_j \equiv a_{ij} e_3 \pmod{\g^3}$ for scalars $a_1 := a_{11}$, $a_2 := a_{12} = a_{21}$, and $a_3 := a_{22}$. By \eqref{eq:cpa3},
+Write $e_i \cdot e_j \equiv a_{ij} e_3 \pmod{\g^3}$ with $a_1 = a_{11}$, $a_2 = a_{12} = a_{21}$, and $a_3 = a_{22}$. By \eqref{eq:cpa3},
 \[
 e_1 \cdot e_3 = [e_1 \cdot e_1, e_2] + [e_1, e_1 \cdot e_2] = -a_1 e_5 + a_2 e_4,
 \quad
 e_2 \cdot e_3 = [e_2 \cdot e_1, e_2] + [e_1, e_2 \cdot e_2] = -a_2 e_5 + a_3 e_4,
 \]
-and $\g \cdot \g^3 = 0$. Evaluating \eqref{eq:cpa2} at $(e_1, e_2, e_1)$ gives
-\[
--a_1 e_5 + a_2 e_4 = e_3 \cdot e_1 = e_1 \cdot (e_2 \cdot e_1) - e_2 \cdot (e_1 \cdot e_1) = (a_2^2 - a_1 a_3) e_4,
-\]
-whence $a_1 = 0$ and $a_2^2 = a_2$. Evaluating \eqref{eq:cpa2} at $(e_1, e_2, e_2)$ gives
-\[
--a_2 e_5 + a_3 e_4 = e_3 \cdot e_2 = e_1 \cdot (e_2 \cdot e_2) - e_2 \cdot (e_1 \cdot e_2) = (a_2^2 - a_1 a_3) e_5,
-\]
-whence $a_3 = 0$ and $a_2^2 = -a_2$. Subtracting yields $2 a_2 = 0$, so $a_2 = 0$ since $\charK(K) \ne 2$. Thus $\g \cdot \g \subseteq \g^3 = Z(\g)$.
+and $\g \cdot \g^3 = 0$. Evaluating \eqref{eq:cpa2} at $(e_1, e_2, e_1)$ gives $-a_1 e_5 + a_2 e_4 = (a_2^2 - a_1 a_3)e_4$, so $a_1 = 0$ and $a_2^2 = a_2$. Evaluating \eqref{eq:cpa2} at $(e_1, e_2, e_2)$ gives $-a_2 e_5 + a_3 e_4 = (a_2^2 - a_1 a_3)e_5$, so $a_3 = 0$ and $a_2^2 = -a_2$. Subtracting gives $2 a_2 = 0$, hence $a_2 = 0$ since $\charK(K) \ne 2$. Thus $\g \cdot \g \subseteq \g^3 = Z(\g)$.
 
 \medskip
 \noindent\textbf{Case B: $V * V \ne 0$.}
-Since $\charK(K) \ne 2$, polarization gives some $e_1 \in V$ with $e_2 := e_1 * e_1 \ne 0$. Since $L_*(e_1)^2 = 0$, we have $e_1 * e_2 = 0$. In particular $e_1, e_2$ are linearly independent (if $e_2 = \lambda e_1$, then $0 = e_1 * e_2 = \lambda e_2$ forces $\lambda = 0$), so $(e_1, e_2)$ is a basis of $V$, and by associativity $e_2 * e_2 = e_1 * (e_1 * e_2) = 0$. Lifting $e_1$ to $\g$ and setting $e_2 := e_1 \cdot e_1 \in \g$ (which agrees with $e_1 * e_1$ modulo $\g^2$), freeness of $F_{2,3}(K)$ ensures that $(e_1, e_2, [e_1,e_2], [e_1,[e_1,e_2]], [e_2,[e_1,e_2]])$ is a Hall basis with the exact same structure constants and $e_1 \cdot e_1 = e_2$. Write
+Since $\charK(K) \ne 2$, polarization yields $e_1 \in V$ with $e_2 := e_1 * e_1 \ne 0$. From $L_*(e_1)^2 = 0$ we get $e_1 * e_2 = 0$. Thus $e_1, e_2$ are linearly independent (if $e_2 = \lambda e_1$, then $0 = e_1 * e_2 = \lambda e_2$ gives $\lambda = 0$), so $(e_1, e_2)$ is a basis of $V$, and by associativity $e_2 * e_2 = e_1 * (e_1 * e_2) = 0$. Lifting $e_1$ to $\g$ and setting $e_2 := e_1 \cdot e_1 \in \g$, freeness of $F_{2,3}(K)$ ensures that $(e_1, e_2, [e_1,e_2], [e_1,[e_1,e_2]], [e_2,[e_1,e_2]])$ is a Hall basis with the same structure constants and $e_1 \cdot e_1 = e_2$. Write
 \[
 e_1 \cdot e_2 = a e_3 + d_4 e_4 + d_5 e_5, \qquad e_2 \cdot e_2 = b e_3 + f_4 e_4 + f_5 e_5.
 \]
-Using \eqref{eq:cpa3} repeatedly determines all products $e_i \cdot e_j$ ($i \in \{1,2\}$, $j \in \{3,4,5\}$) uniquely:
+Repeated application of \eqref{eq:cpa3} uniquely determines all six remaining products $e_i \cdot e_j$ ($i \in \{1,2\}$, $j \in \{3,4,5\}$):
 \begin{align*}
-e_1 \cdot e_3 &= a e_4, & e_2 \cdot e_3 &= -a e_5 + b e_4, \\
-e_1 \cdot e_4 &= e_5, & e_1 \cdot e_5 &= a e_5, \\
-e_2 \cdot e_4 &= 0, & e_2 \cdot e_5 &= b e_5.
+e_1 \cdot e_3 &= [e_2, e_2] + [e_1, a e_3 + d_4 e_4 + d_5 e_5] = a e_4,\\
+e_2 \cdot e_3 &= [a e_3 + d_4 e_4 + d_5 e_5, e_2] + [e_1, b e_3 + f_4 e_4 + f_5 e_5] = -a e_5 + b e_4,\\
+e_1 \cdot e_4 &= [e_2, e_3] + [e_1, a e_4] = e_5,\\
+e_1 \cdot e_5 &= [a e_3 + d_4 e_4 + d_5 e_5, e_3] + [e_2, a e_4] = 0,\\
+e_2 \cdot e_4 &= [a e_3 + d_4 e_4 + d_5 e_5, e_3] + [e_1, -a e_5 + b e_4] = 0,\\
+e_2 \cdot e_5 &= [b e_3 + f_4 e_4 + f_5 e_5, e_3] + [e_2, -a e_5 + b e_4] = 0.
 \end{align*}
 Now evaluate \eqref{eq:cpa2} on three triples:
 \begin{itemize}
-\item $(e_1, e_2, e_1)$: $e_3 \cdot e_1 = e_1 \cdot (e_1 \cdot e_2) - e_2 \cdot e_2$ yields $a e_4 = (a^2 - f_4) e_4 + (d_4 - f_5) e_5 - b e_3$, hence $b = 0$ and $-a^2 + a + f_4 = 0$.
-\item $(e_1, e_2, e_2)$: $e_3 \cdot e_2 = e_1 \cdot (e_2 \cdot e_2) - e_2 \cdot (e_1 \cdot e_2)$ yields $-a e_5 + b e_4 = (a^2 + f_4) e_5$, hence $-a^2 - a - f_4 = 0$.
-\item $(e_1, e_3, e_1)$: $e_4 \cdot e_1 = e_1 \cdot (e_1 \cdot e_3) - e_3 \cdot e_2$ yields $e_5 = a e_5 - (-a e_5) = 2 a e_5$ (using $b = 0$), hence $1 - 2a = 0$.
+\item $(e_1, e_2, e_1)$: $e_3 \cdot e_1 = e_1 \cdot (e_1 \cdot e_2) - e_2 \cdot e_2$ gives $a e_4 = (a^2 - f_4) e_4 + (d_4 - f_5) e_5 - b e_3$, hence $b = 0$, $-a^2 + a + f_4 = 0$, and $f_5 = d_4$.
+\item $(e_1, e_2, e_2)$: $e_3 \cdot e_2 = e_1 \cdot (e_2 \cdot e_2) - e_2 \cdot (e_1 \cdot e_2)$ gives $-a e_5 + b e_4 = (ab + f_4) e_5 - (-a^2 e_5 + ab e_4) = (a^2 + f_4) e_5$ (using $b = 0$), hence $-a^2 - a - f_4 = 0$.
+\item $(e_1, e_3, e_1)$: $e_4 \cdot e_1 = e_1 \cdot (e_1 \cdot e_3) - e_3 \cdot e_2$ gives $e_5 = a e_5 - (-a e_5) = 2 a e_5$ (using $b = 0$), hence $1 - 2a = 0$.
 \end{itemize}
-Adding $-a^2 + a + f_4 = 0$ and $-a^2 - a - f_4 = 0$ yields $-2a^2 = 0$. Since $\charK(K) \ne 2$ and $K$ is a field, $a = 0$. Substituting $a = 0$ into $1 - 2a = 0$ gives $1 = 0$, a contradiction. Thus Case~B cannot occur, and every CPA-structure on $F_{2,3}(K)$ is central.
+Adding $-a^2 + a + f_4 = 0$ and $-a^2 - a - f_4 = 0$ gives $-2 a^2 = 0$, so $a = 0$ (since $\charK(K) \ne 2$). Substituting $a = 0$ into $1 - 2a = 0$ yields $1 = 0$, a contradiction. Thus Case~B is impossible and $\g \cdot \g \subseteq Z(\g)$.
 \end{proof}
 
 \begin{proof}[Proof of Theorem~\ref{thm:main}]
-First observe that if $\g = F_{2,c}(K)$ carries a central CPA-structure ($\g \cdot \g \subseteq Z(\g) = \g^c$), then since $Z(\g) \subseteq [\g,\g]$, identity \eqref{eq:cpa3} gives $\g \cdot [\g,\g] \subseteq [Z(\g), \g] + [\g, Z(\g)] = 0$.
+Whenever a CPA-structure on $\g = F_{2,c}(K)$ is central ($\g \cdot \g \subseteq Z(\g) = \g^c \subseteq [\g,\g]$), identity \eqref{eq:cpa3} gives $\g \cdot [\g,\g] \subseteq [Z(\g),\g] + [\g,Z(\g)] = 0$.
 
 \medskip
-\noindent\textbf{Induction step for (i) and (ii).}
-We prove by induction on $c \ge 3$ that every CPA-structure on $F_{2,c}(K)$ is central whenever either $\charK(K) \in \{0,3\}$, or $\charK(K) = p \ge 5$ and $c \le p$. The base case $c = 3$ is Proposition~\ref{prop:f23}.
-
-For the induction step, assume the statement holds for $c \ge 3$ (and if $\charK(K) = p \ge 5$, assume $c + 1 \le p$, so $c \le p - 1$). Let $\n = F_{2,c+1}(K)$ with generators $x_1, x_2$, and set $\q = \n / \n^{c+1} \cong F_{2,c}(K)$. Any CPA-structure on $\n$ descends to a CPA-structure on $\q$ (since $\n^{c+1} = Z(\n)$ is a characteristic ideal, and $\n \cdot \n^{c+1} \subseteq \n^{c+1}$ by \eqref{eq:cpa3}). By the induction hypothesis, $\q \cdot \q \subseteq \q^c$ and $\q \cdot [\q,\q] = 0$, so
-\[
-\n \cdot \n \subseteq \n^c \qquad \text{and} \qquad \n \cdot [\n,\n] \subseteq \n^{c+1}.
-\]
-Applying the derivation identity \eqref{eq:cpa3} twice gives
+\noindent\textbf{Induction setup for (i), (ii), and (iii).}
+Suppose $c \ge 3$ and every CPA-structure on $\q = \n/\n^{c+1} \cong F_{2,c}(K)$ is central, where $\n = F_{2,c+1}(K)$ has generators $x_1, x_2$. Since $\n^{c+1} = Z(\n)$ satisfies $\n \cdot \n^{c+1} \subseteq \n^{c+1}$ by \eqref{eq:cpa3}, any CPA-structure on $\n$ descends to $\q$, giving $\n \cdot \n \subseteq \n^c$ and $\n \cdot [\n,\n] \subseteq \n^{c+1}$. Applying \eqref{eq:cpa3} twice gives
 \[
 \n \cdot \n^3 \subseteq [\n \cdot \n, \n^2] + [\n, [\n \cdot \n, \n]] + [\n, [\n, \n \cdot \n]] \subseteq \n^{c+2} = 0.
 \]
-(Note: the preprint \cite{BMD2019} cites the analogue of \eqref{eq:cpa2} here; it is \eqref{eq:cpa3} that yields this inclusion.) Since $c \ge 3$, we have $\n^c \subseteq \n^3$, so by \eqref{eq:cpa1} and \eqref{eq:cpa2},
+(Note: the preprint of \cite{BMD2019} references the analogue of \eqref{eq:cpa2} here; it is \eqref{eq:cpa3} that yields this inclusion.) Since $c \ge 3$, $\n^c \subseteq \n^3$, so \eqref{eq:cpa1} and \eqref{eq:cpa2} give
 \[
 \n \cdot [\n,\n] = [\n,\n] \cdot \n \subseteq \n \cdot (\n \cdot \n) \subseteq \n \cdot \n^c \subseteq \n \cdot \n^3 = 0.
 \]
-Define $u_{ij} = x_i \cdot x_j \in \n^c$ for $i, j \in \{1,2\}$. By \eqref{eq:cpa1}, $u_{12} = u_{21}$. By \eqref{eq:cpa3} and $\n \cdot [\n,\n] = 0$,
-\begin{align*}
-0 = x_2 \cdot [x_2, x_1] &= [u_{22}, x_1] + [x_2, u_{12}] = [x_1, -u_{22}] + [x_2, u_{12}], \\
-0 = x_1 \cdot [x_1, x_2] &= [u_{11}, x_2] + [x_1, u_{12}] = [x_1, u_{12}] + [x_2, -u_{11}].
-\end{align*}
-Identify $\n^c / \n^{c+1}$ with the homogeneous component $(F_2(K))_c$ of the free Lie algebra $F_2(K)$, and $\n^{c+1}$ with $(F_2(K))_{c+1}$. Because $\n^{c+1} = Z(\n)$ commutes with $x_1, x_2$, setting $(a_0, a_1, a_2) = (-\bar u_{22}, \bar u_{12}, -\bar u_{11}) \in ((F_2(K))_c)^3$ yields
+In particular, $L(x)(\n) \subseteq \n^c \subseteq [\n,\n]$ and $L(x)([\n,\n]) = 0$, so $L(x)^2 = 0$ (completeness) and $\n \cdot (\n \cdot \n) = 0$. Thus \eqref{eq:cpa2} reduces to $0 = 0$, and the CPA-structure is uniquely determined by the symmetric triple $(u_{11}, u_{12}, u_{22}) = (x_1 \cdot x_1, x_1 \cdot x_2, x_2 \cdot x_2) \in (\n^c)^3$. All cases of \eqref{eq:cpa3} involving $[\n,\n]$ vanish identically (since $[\n^c, \n^2] \subseteq \n^{c+2} = 0$), and the remaining cases of \eqref{eq:cpa3} are precisely the two linear equations in $\n^{c+1} = (F_2(K))_{c+1}$:
+\begin{equation}\label{eq:ind-chain}
+[x_1, -u_{22}] + [x_2, u_{12}] = 0, \qquad [x_1, u_{12}] + [x_2, -u_{11}] = 0.
+\end{equation}
+Consequently, $\CPA(\n)$ is a $K$-vector space, and the signed projection
 \[
-[x_1, a_0] + [x_2, a_1] = 0, \qquad [x_1, a_1] + [x_2, a_2] = 0
+\Phi : \CPA(\n) \longrightarrow \mathcal{S}_c(K), \qquad (u_{11}, u_{12}, u_{22}) \longmapsto (-\bar u_{22}, \bar u_{12}, -\bar u_{11}) \pmod{\n^{c+1}}
 \]
-in $(F_2(K))_{c+1}$. Since $c \ge 3 \ge 2$ (and $c \le p - 1$ when $\charK(K) = p \ge 5$, so $c$ is not a power of $p$), Theorem~\ref{thm:lie-chain}(i) gives $a_0 = a_1 = a_2 = 0$. Therefore $u_{ij} \in \n^{c+1} = Z(\n)$ for all $i, j \in \{1,2\}$. Together with $\n \cdot [\n,\n] = 0$, this gives $\n \cdot \n \subseteq Z(\n)$.
+(well-defined by Lemma~\ref{lem:center}, since $\n^{c+1} = Z(\n)$ commutes with $x_1, x_2$) is a $K$-linear map with $\ker \Phi = \CPA_{\mathrm{central}}(\n)$. Moreover, $\Phi$ is surjective: any $(a_0, a_1, a_2) \in \mathcal{S}_c(K)$ lifts directly via the homogeneous identification $(F_2(K))_c \hookrightarrow \n$ to the triple $(u_{11}, u_{12}, u_{22}) = (-a_2, a_1, -a_0) \in (\n^c)^3$, which satisfies \eqref{eq:ind-chain} and hence defines an element of $\CPA(\n)$ with $\Phi(-a_2, a_1, -a_0) = (a_0, a_1, a_2)$. Therefore
+\begin{equation}\label{eq:quot-iso}
+\CPA(F_{2,c+1}(K)) / \CPA_{\mathrm{central}}(F_{2,c+1}(K)) \cong \mathcal{S}_c(K).
+\end{equation}
 
 \medskip
-\noindent\textbf{Proof of (iii).}
-Let $\charK(K) = p \ge 5$ and $\n = F_{2,p+1}(K)$. Repeating the induction step above using part~(ii) for $\q = \n / \n^{p+1} \cong F_{2,p}(K)$ shows that \emph{every} CPA-structure on $\n$ satisfies $\n \cdot \n \subseteq \n^p$ and $\n \cdot [\n,\n] = [\n,\n] \cdot \n = 0$. In particular, $L(x)(\n) \subseteq \n^p \subseteq [\n,\n]$ and $L(x)([\n,\n]) = 0$, so $L(x)^2 = 0$ for all $x \in \n$ (completeness), and $\n \cdot (\n \cdot \n) = 0$ identically. Hence \eqref{eq:cpa2} reduces to $0 = 0$, and the CPA axioms become purely linear conditions in the triple $(u_{11}, u_{12}, u_{22}) = (x_1 \cdot x_1, x_1 \cdot x_2, x_2 \cdot x_2) \in (\n^p)^3$, namely
+\noindent\textbf{Proof of (i).}
+For $\charK(K) \in \{0,3\}$, Proposition~\ref{prop:f23} establishes the base case $c = 3$. In the induction step $c \to c+1$, Theorem~\ref{thm:lie-chain}(i) gives $\mathcal{S}_c(K) = \{0\}$, so \eqref{eq:quot-iso} yields centrality of $F_{2,c+1}(K)$ for all $c \ge 3$.
+
+\medskip
+\noindent\textbf{Proof of (ii) and (iii).}
+Let $\charK(K) = p \ge 5$. We induct on $c \ge 3$. The base case $c = 3$ is Proposition~\ref{prop:f23}. For any $c \ge 3$ such that $c$ is not a power of $p$, if $F_{2,c}(K)$ is central, then \eqref{eq:quot-iso} and Theorem~\ref{thm:lie-chain}(i) give $\CPA(F_{2,c+1}(K)) = \CPA_{\mathrm{central}}(F_{2,c+1}(K))$. When $c = p^r$ ($r \ge 1$), the inductive hypothesis says $F_{2,p^r}(K)$ is central (since $p^r - 1$ is not a power of $p$ for $p \ge 5$). Therefore \eqref{eq:quot-iso} and Theorem~\ref{thm:lie-chain}(ii) establish all assertions of~(iii) at class $p^r + 1$, including the exact quotient dimension $p^{r-1}(p-3)$ and the stated basis (obtained from $(-a_2, a_1, -a_0)$ for $s \in S_{p,r}$).
+
+It remains to verify centrality at class $N = p^r + 2$ ($r \ge 1$), after which the induction resumes for all $p^r + 2 < c \le p^{r+1}$. Let $\n = F_{2,p^r+2}(K)$, with $\q = \n/\n^{p^r+2} \cong F_{2,p^r+1}(K)$. For any CPA-structure on $\n$, descent to $\q$ and part~(iii) give
 \[
-[x_1, -u_{22}] + [x_2, u_{12}] = 0, \qquad [x_1, u_{12}] + [x_2, -u_{11}] = 0
+\n \cdot \n \subseteq \n^{p^r} \qquad \text{and} \qquad \n \cdot [\n,\n] \subseteq \n^{p^r+2}.
 \]
-in $\n^{p+1} = (F_2(K))_{p+1}$. (All remaining cases of \eqref{eq:cpa3} vanish automatically: if $x \in [\n,\n]$, every term is zero; if $x \in \spn(x_1,x_2)$ and at least one of $y, z$ lies in $[\n,\n]$, then $x \cdot [y,z] = 0$, while $[x \cdot y, z]$ and $[y, x \cdot z]$ lie in $[\n^p, \n^2] \subseteq \n^{p+2} = 0$.) Thus the set of all CPA-structures on $\n$ is a $K$-vector space, and projecting $(u_{11}, u_{12}, u_{22})$ to $\n^p / \n^{p+1} \cong (F_2(K))_p$ gives a surjective linear map whose kernel is precisely the subspace of central CPA-structures ($\n \cdot \n \subseteq \n^{p+1} = Z(\n)$). By Theorem~\ref{thm:lie-chain}(ii), the image has exact dimension $p - 3$ with basis $(u_{11}, u_{12}, u_{22}) = (-P_{p-r,r}, P_{p-r-1,r+1}, -P_{p-r-2,r+2})$ for $1 \le r \le p-3$.
+Set $u_{ij} = x_i \cdot x_j \in \n^{p^r}$ ($i, j \in \{1,2\}$). By \eqref{eq:cpa3}, $u_{ij} \cdot [x_1, x_2] = [u_{ij} \cdot x_1, x_2] + [x_1, u_{ij} \cdot x_2] \in [\n^{p^r+2}, \n] = \n^{p^r+3} = 0$. Also, since $Z(\n) = \n^{p^r+2} = [\n, \n^{p^r+1}]$ and $2p^r + 1 > p^r + 2$, \eqref{eq:cpa3} gives $\n \cdot Z(\n) \subseteq [\n^{p^r}, \n^{p^r+1}] + [\n, \n^{p^r+2}] = 0$. Now apply \eqref{eq:cpa2} to $(x_j, [x_1, x_2], x_i)$:
+\[
+x_i \cdot [x_j, [x_1, x_2]] = [x_j, [x_1, x_2]] \cdot x_i = x_j \cdot ([x_1, x_2] \cdot x_i) - [x_1, x_2] \cdot u_{ij} = 0 - 0 = 0.
+\]
+On the other hand, \eqref{eq:cpa3} on $(x_i, x_j, [x_1, x_2])$ gives
+\[
+0 = x_i \cdot [x_j, [x_1, x_2]] = [u_{ij}, [x_1, x_2]] + [x_j, x_i \cdot [x_1, x_2]] = [u_{ij}, [x_1, x_2]],
+\]
+since $x_i \cdot [x_1, x_2] \in \n^{p^r+2} = Z(\n)$. Because $[\n^{p^r+1}, \n^2] \subseteq \n^{p^r+3} = 0$, the degree-$p^r$ projections $\bar u_{ij} \in (F_2(K))_{p^r}$ satisfy $[\bar u_{ij}, [x_1, x_2]] = 0$ in $(F_2(K))_{p^r+2}$. Moreover, reducing $x_i \cdot [x_j, x_k] \in \n^{p^r+2}$ modulo $\n^{p^r+2}$ shows $(-\bar u_{22}, \bar u_{12}, -\bar u_{11}) \in \mathcal{S}_{p^r}(K)$, so by Theorem~\ref{thm:lie-chain}(ii) each $\bar u_{ij}$ lies in $\spn_K\{P_{p^r - t, t} : 1 \le t \le p^r - 1,\, p \nmid t\}$. By Lemma~\ref{lem:word-match}, $[\bar u_{ij}, [x_1, x_2]] = 0$ forces $\bar u_{ij} = 0$, so $u_{ij} \in \n^{p^r+1}$ for all $i, j \in \{1,2\}$. Together with $\n \cdot [\n,\n] \subseteq \n^{p^r+2} \subseteq \n^{p^r+1}$, this yields $\n \cdot \n \subseteq \n^{p^r+1}$. Repeating the argument from the induction setup, $\n \cdot \n^3 \subseteq \n^{p^r+3} = 0$, hence $\n \cdot [\n,\n] \subseteq \n \cdot \n^{p^r+1} \subseteq \n \cdot \n^3 = 0$, and $(-\bar{\bar u}_{22}, \bar{\bar u}_{12}, -\bar{\bar u}_{11}) \in \mathcal{S}_{p^r+1}(K)$. Since $p^r + 1$ is not a power of $p$, Theorem~\ref{thm:lie-chain}(i) gives $u_{ij} \in \n^{p^r+2} = Z(\n)$. Thus $F_{2,p^r+2}(K)$ is central, completing the induction for~(ii) and~(iii).
 
 \medskip
 \noindent\textbf{Proof of (iv).}
-When $\charK(K) = 2$, $[x,y] = -[y,x] = [y,x]$, so $x \cdot y = [x,y]$ satisfies \eqref{eq:cpa1}. Both \eqref{eq:cpa2} and \eqref{eq:cpa3} reduce to the Jacobi identity $[[x,y],z] = [x,[y,z]] + [y,[x,z]]$, since signs coincide modulo $2$. For every $c \ge 3$, $x_1 \cdot x_2 = [x_1, x_2] \in \g^2 \setminus \g^c = \g^2 \setminus Z(\g)$, so this CPA-structure is non-central. (For $c = 2$, $[x_1, x_2] \in Z(F_{2,2}(K))$ is central; non-central and non-complete CPA-structures on $F_{2,2}(K)$ exist by \cite{BMD2019}.)
+When $\charK(K) = 2$, $[x,y] = -[y,x] = [y,x]$, so $x \cdot y = [x,y]$ satisfies \eqref{eq:cpa1}. Both \eqref{eq:cpa2} and \eqref{eq:cpa3} reduce to the Jacobi identity (as signs coincide modulo~$2$). For every $c \ge 3$, $x_1 \cdot x_2 = [x_1, x_2] \in \g^2 \setminus \g^c = \g^2 \setminus Z(\g)$, so the product is non-central. For $c = 2$, $[x_1, x_2] \in Z(F_{2,2}(K))$ is central; the product $e_1 \cdot e_1 = e_2$, $e_1 \cdot e_2 = e_2 \cdot e_2 = 0$ is a non-central CPA-structure on $F_{2,2}(K)$ over every field $K$.
 \end{proof}
 
 \section{Computational Verification and Lean~4.36.0 Formalization}
 
 \subsection{Zero-Float Exact Certificate}
 
-The script \texttt{scripts/\allowbreak verify\_zero\_float.py} uses strictly integer, rational (\texttt{sympy.polys.domains.QQ}), $\mathbb{F}_p$, and symbolic arithmetic, with zero floating-point constants, \texttt{float}, or \texttt{complex} tokens (verified by AST audit in \texttt{tests/test\_cpa\_f2c.py}). The resulting deterministic certificate \texttt{certs/\allowbreak verification\_cert.json} has canonical payload SHA-256 digest
+The script \texttt{scripts/verify\_zero\_float.py} uses strictly integer, rational (\texttt{sympy.polys.domains.QQ}), $\mathbb{F}_p$, and symbolic arithmetic, with zero floating-point constants, \texttt{float}, or \texttt{complex} tokens (verified by AST audit in \texttt{tests/test\_cpa\_f2c.py}). Its deterministic certificate \texttt{certs/verification\_cert.json} is serialized with \texttt{sort\_keys=True} and \texttt{separators=(",",":")}, yielding canonical payload SHA-256 digest
 \[
-\texttt{1f0f2b7b5e401ecae478135258d577f61e1c49c9e70fb500f7a026514b0e9da7}.
+\texttt{228ccff4f4c72973981e33d43bad456622f0e28df6c2f9cfd45d88436bfa7d5a}.
 \]
-Table~\ref{tab:exact} summarizes the finite exact checks recorded in \texttt{certs/\allowbreak verification\_cert.json}. Note that these finite checks corroborate our analytic theorems and provide explicit witnesses; all universal statements in Theorems~\ref{thm:chain}, \ref{thm:lie-chain}, and \ref{thm:main} are proved analytically.
+Table~\ref{tab:exact} lists the exact finite checks recorded in \texttt{certs/verification\_cert.json}.
 
 \begin{table}[htbp]
 \centering
-\caption{Summary of finite exact checks in \texttt{certs/verification\_cert.json}.}
+\caption{Enumerated finite exact checks in \texttt{certs/verification\_cert.json}.}
 \label{tab:exact}
 \footnotesize
 \setlength{\tabcolsep}{4pt}
@@ -383,34 +412,34 @@ Table~\ref{tab:exact} summarizes the finite exact checks recorded in \texttt{cer
 \toprule
 Check & Domain / Parameters & Result \\
 \midrule
-Theorem~\ref{thm:chain} bracket identities & $k = 1, \dots, 7$, all $t$ & $7/7$ pass identically over $\mathbb{Z}$ \\
-Thm.~\ref{thm:chain} exact $\mathbb{Q}$-nullities & $(m,k) = (3,1..4), (4,1..3)$ & nullity $= m + k$ ($7/7$ pass) \\
-Lem.~\ref{lem:coprod} coproduct counts & $k = 2, \dots, 6$, all $t$ & $12,32,80,192,448$ pairs match $\binom{k}{|w_1|}$ \\
-Jacobson formula vs.\ $P_{p-t,t}$ & $p \in \{3, 5, 7, 11\}$ & $2, 4, 6, 10$ terms match ($4/4$ pass) \\
-$F_2$ Witt dimensions $I_1 \dots I_9$ & $k = 1, \dots, 9$ & $2, 1, 2, 3, 6, 9, 18, 30, 56$ \\
-$F_2$ chain nullity cross-check & $k = 2..9$, $p = 10^9{+}7, 10^9{+}9$ & max nullity $= 0$ for all $k$ \\
+Thm.~\ref{thm:chain} bracket identities & $k = 1..7$, $0 \le t \le k+1$ & $[x,P_{k-t,t}]+[y,P_{k-t+1,t-1}]=0$ over $\mathbb{Z}$ \\
+Thm.~\ref{thm:chain} exact $\mathbb{Q}$-nullities & $(m,k)=(3,1..4),(4,1..3)$ & nullity $= m + k$ ($7/7$ pass) \\
+Lem.~\ref{lem:coprod} coproduct counts & $k = 2..6$, all $0 \le t \le k$ & $12,32,80,192,448$ pairs match $\binom{k}{|w_1|}$ \\
+Jacobson formula vs.\ $P_{p-t,t}$ & $p = 3,5,7,11$ & $2,4,6,10$ terms match ($4/4$ pass) \\
+$F_2$ Witt dims $I_1,\dots,I_9$ & $k = 1..9$ & $2, 1, 2, 3, 6, 9, 18, 30, 56$ \\
+$F_2$ chain nullity cross-check & $k = 2..9$, $p=10^9{+}7,10^9{+}9$ & max nullity $= 0$ for all $k$ \\
 $P_{k-t,t} \in F_2(\mathbb{F}_3)$ & $k = 2..9$, $1 \le t \le k-1$ & only $k=3$ ($\{1,2\}$), $k=9$ ($\{1,2,4,5,7,8\}$) \\
-$\mathbb{F}_3$ cube obstruction at $k = 9$ & $P_{6,3}, P_{3,6}$ vs.\ $P_{2,1}^3, P_{1,2}^3$ & $P_{6,3}, P_{3,6} \notin F_2$; diffs $\in F_2$ \\
-Prop.~\ref{prop:f23} symbolic elim. & Case A \& Case B & exact equations match proof \\
-$F_{2,6}(\mathbb{F}_5)$ exhaustive CPA & $\dim = 23$, $r \in \{1,2\}$ & $12{,}167$ triples each; all axioms pass \\
-$\mathbb{F}_7$ chain basis ($p - 3 = 4$) & $r \in \{1,2,3,4\}$ & $4/4$ satisfy both equations mod $7$ \\
-Char $2$ bracket CPA check & $F_{2,c}(\mathbb{F}_2)$, $c \in \{2,3,4,5\}$ & $27, 125, 512, 2{,}744$ triples pass \\
+$\mathbb{F}_3$ cube obstruction ($k=9$) & $P_{6,3}, P_{3,6}$ vs.\ $P_{2,1}^3, P_{1,2}^3$ & $P_{6,3}, P_{3,6} \notin F_2$; diffs $\in F_2$ \\
+Prop.~\ref{prop:f23} Case A \& B elim. & all 6 Case B products & $e_1 \cdot e_5 = e_2 \cdot e_4 = e_2 \cdot e_5 = 0$; $1-2a=0$ \\
+$F_{2,6}(\mathbb{F}_5)$ basis witnesses & $\dim=23$, $q \in \{1,2\}$ & $12{,}167$ triples each; \eqref{eq:cpa1} to \eqref{eq:cpa3} pass \\
+$\mathbb{F}_7$ chain basis ($p-3=4$) & $q \in \{1,2,3,4\}$ & $4/4$ satisfy both equations mod $7$ \\
+Lem.~\ref{lem:word-match} diagonal extraction & $k \in \{5,7,9\}$, all $1 \le t \le k-1$ & exact $\pm\alpha_t$ extraction ($3/3$ pass) \\
+Thm.~\ref{thm:main}(iii) index counts & $(p,r)=(5,1),(5,2),(7,1),(7,2),(11,1)$ & $|S_{p,r}| = 2,10,4,28,8$ \\
+Char $2$ bracket CPA check & $F_{2,c}(\mathbb{F}_2)$, $c = 2,3,4,5$ & $27,125,512,2{,}744$ triples; NC iff $c \ge 3$ \\
 \bottomrule
 \end{tabular}
 \end{table}
 
-For concreteness, in the Lyndon basis of $F_{2,6}(\mathbb{F}_5)$ (writing $0 = x_1, 1 = x_2$, with standard right-longest-Lyndon factorization), the two basis non-central CPA-structures of Theorem~\ref{thm:main}(iii) are:
-\begin{itemize}
-\item $r = 1$: $u_{11} = 4[00001]$, $u_{12} = [00011] + 3[00101]$, $u_{22} = 4[00111] + [01011]$;
-\item $r = 2$: $u_{11} = 4[00011] + 2[00101]$, $u_{12} = [00111] + 4[01011]$, $u_{22} = 4[01111]$.
-\end{itemize}
-Both satisfy $L(x)^2 = 0$, all three CPA identities on every basis triple ($23^3 = 12{,}167$ triples each), and $[u_{11}, x_1] \ne 0$, confirming non-centrality.
+In the Lyndon basis of $F_{2,6}(\mathbb{F}_5)$ ($0 = x_1, 1 = x_2$, right-longest-Lyndon factorization), the two basis non-central witnesses verified in Table~\ref{tab:exact} are:
+$q = 1$: $u_{11} = 4[00001]$, $u_{12} = [00011] + 3[00101]$, $u_{22} = 4[00111] + [01011]$; and
+$q = 2$: $u_{11} = 4[00011] + 2[00101]$, $u_{12} = [00111] + 4[01011]$, $u_{22} = 4[01111]$.
+(Here $q$ indexes $s = q + 2 \in S_{5,1} = \{3,4\}$.)
 
-As a separate 50-digit high-precision numerical cross-check (\texttt{scripts/\allowbreak mpmath\_crosscheck.py}, recorded in \texttt{certs/\allowbreak mpmath\_crosscheck.json}), we verified that the first $10$ dimensions of $F_{2,c}$ match $[2, 3, 5, 8, 14, 23, 41, 71, 127, 226]$ (as listed in \cite{BMD2019}), that the central-dimension ratio $z(F_{2,c}) = I_c / \sum_{m=1}^c I_m$ exceeds $1/3$ for $3 \le c \le 30$ with $z(F_{2,30}) = 0.482033854147341067\ldots$ (distance $0.0179661458526589$ from $1/2$), and that $\sum_{d=0}^k \binom{k}{d} = 2^k$ with zero error for $2 \le k \le 15$. This numerical cross-check does not prove exactness; exactness follows from the analytic proofs and exact certificates.
+Separately, \texttt{scripts/mpmath\_crosscheck.py} (\texttt{certs/mpmath\_crosscheck.json}) performs a 50-digit numerical cross-check of the Witt numbers $I_c = \frac{1}{c}\sum_{d \mid c} \mu(d) 2^{c/d}$: the cumulative dimensions of $F_{2,c}$ ($1 \le c \le 10$) match $[2, 3, 5, 8, 14, 23, 41, 71, 127, 226]$ (as in \cite{BMD2019}); the ratio $z(F_{2,c}) = I_c / \sum_{m=1}^c I_m$ (which converges to $1/2$ as $c \to \infty$ by Remark~5.5 of the preprint of \cite{BMD2019}) exceeds $1/3$ for $3 \le c \le 30$ with $z(F_{2,30}) = 0.482033854147341067\ldots$ (approximately $0.017966$ below $1/2$); and $\sum_{d=0}^k \binom{k}{d} = 2^k$ with zero error for $2 \le k \le 15$. This numerical cross-check does not prove exactness.
 
 \subsection{Pure-\texorpdfstring{\texttt{Init}}{Init} Lean~4.36.0 Formalization}
 
-The file \texttt{lean/\allowbreak ChainBracketSystem.lean} (505 lines, zero Mathlib, zero \texttt{sorry}, zero \texttt{native\_decide}, built with \texttt{warningAsError = true} and independently checked by \texttt{leanchecker}) formalizes the core combinatorial and algebraic backbone of this paper, recorded in \texttt{certs/\allowbreak lean\_audit.json}. Specifically, it proves Theorem~\ref{thm:chain} (existence, converse, and uniqueness) in full generality for an arbitrary type $\alpha$, any $m \ge 3$, and any $k \ge 0$; the associative equivalence Lemma~\ref{lem:equiv} is proved analytically in the paper and links the word-coefficient predicate \texttt{IsChain} to $[x,a_i]+[y,a_{i+1}]=0$. Table~\ref{tab:lean} lists all $18$ audited theorems and their exact Lean axiom sets (2 theorems use no axioms; all 18 lie within $\{\texttt{propext}, \texttt{Classical.choice}, \texttt{Quot.sound}\}$).
+The file \texttt{lean/ChainBracketSystem.lean} (505 lines, zero Mathlib, zero \texttt{sorry}, zero \texttt{native\_decide}, built with \texttt{warningAsError = true} and checked by \texttt{leanchecker --fresh}) formalizes the combinatorial core recorded in \texttt{certs/lean\_audit.json}. Specifically, it proves Theorem~\ref{thm:chain} (existence, converse, and uniqueness of the word-chain classification \texttt{IsChain}) for an arbitrary type $\alpha$, any $m \ge 3$, and any $k \ge 0$, together with the mask-count binomial identity, interleaving length/$y$-count lemmas, mod-$3$ pigeonhole, dimension count $(p+3)-6 = p-3$, abstract Case~A and integer Case~B elimination lemmas, and the degree-$5$ $\mathbb{F}_5$ \texttt{IsChain} witness. The associative equivalence (Lemma~\ref{lem:equiv}), coproduct identity (Lemma~\ref{lem:coprod}), PBW membership (Lemma~\ref{lem:p-member}), word-matching lemma (Lemma~\ref{lem:word-match}), and Lie-algebraic deductions (Theorems~\ref{thm:lie-chain} and~\ref{thm:main}) are proved analytically in this paper and are not formalized in Lean. Table~\ref{tab:lean} lists all $18$ audited declarations and their exact axiom sets (2 theorems using no axioms; all 18 within $\{\texttt{propext}, \texttt{Classical.choice}, \texttt{Quot.sound}\}$).
 
 \begin{table}[htbp]
 \centering
@@ -445,13 +474,15 @@ Theorem name (\texttt{ChainBracketSystem.*}) & Exact axioms \\
 
 \section*{Reproducibility}
 
-All code, certificates, Lean sources, and unit tests (\texttt{pytest -W error}, 6/6 passing) are provided under the MIT license. The verification pipeline is controlled by:
+From the root of \url{https://github.com/lluiseriksson/burde-moens-dekimpe-f2c-cpa} (MIT license; LF line endings enforced via \texttt{.gitattributes}; Python~3.12 with \texttt{sympy}, \texttt{mpmath}, \texttt{pytest}; Lean~4.36.0 via \texttt{elan}), all checks replay via:
 \begin{verbatim}
 python3 scripts/verify_zero_float.py
 python3 scripts/mpmath_crosscheck.py
 PYTHONPATH=. pytest -v -W error tests/test_cpa_f2c.py
-cd lean && lake build ChainBracketSystem
-LEAN_PATH=lean/.lake/build/lib/lean leanchecker --fresh ChainBracketSystem
+python3 scripts/check_tex_parity.py
+(cd lean && lake build ChainBracketSystem \
+  && lake env lean AuditAxioms.lean \
+  && lake env leanchecker --fresh ChainBracketSystem)
 sha256sum -c SHA256SUMS
 \end{verbatim}
 
@@ -462,9 +493,9 @@ D.~Burde and W.~A.~Moens,
 J.\ Algebra \textbf{467} (2016), 183 to 201.
 
 \bibitem{BMD2019}
-D.~Burde, W.~A.~Moens, and K.~Dekimpe,
+D.~Burde, K.~Dekimpe, and W.~A.~Moens,
 \emph{Commutative post-Lie algebra structures and linear equations for nilpotent Lie algebras},
-J.\ Algebra \textbf{526} (2019), 12 to 29 (arXiv:1711.01964).
+J.\ Algebra \textbf{526} (2019), 12 to 29. (Preprint: D.~Burde, W.~A.~Moens, and K.~Dekimpe, arXiv:1711.01964, November 2017.)
 
 \bibitem{Jac1962}
 N.~Jacobson,

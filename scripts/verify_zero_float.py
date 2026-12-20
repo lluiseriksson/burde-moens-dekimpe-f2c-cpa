@@ -428,7 +428,18 @@ def check_f23_base_case() -> dict:
             e = sp.expand(L[k] - R[k])
             if e != 0:
                 eqsB.append(str(e))
-    return {"caseA_eqs": eqsA, "caseB_eqs": eqsB}
+    derived_caseB = {
+        "e1_e3": [str(x) for x in prodB[0][2]],
+        "e2_e3": [str(x) for x in prodB[1][2]],
+        "e1_e4": [str(x) for x in prodB[0][3]],
+        "e1_e5": [str(x) for x in prodB[0][4]],
+        "e2_e4": [str(x) for x in prodB[1][3]],
+        "e2_e5": [str(x) for x in prodB[1][4]],
+    }
+    assert derived_caseB["e1_e5"] == ["0", "0", "0", "0", "0"]
+    assert derived_caseB["e2_e5"] == ["0", "0", "0", "0", "0"]
+    assert derived_caseB["e2_e4"] == ["0", "0", "0", "0", "0"]
+    return {"caseA_eqs": eqsA, "caseB_derived_products": derived_caseB, "caseB_eqs": eqsB}
 
 
 def check_f26_gf5_exhaustive() -> dict:
@@ -622,6 +633,53 @@ def check_char2_bracket_cpa() -> dict:
     return out
 
 
+
+def check_higher_class_word_lemma() -> dict:
+    # Verify [a, [x,y]] = 0 => a = 0 for a = sum_{t=1}^{k-1} alpha_t P_{k-t, t}
+    # using the two exact words:
+    #   for 1 <= t <= k-2: w_t = x^{k-t} y^t x y  (coeff in [a, xy-yx] is +alpha_t)
+    #   for t = k-1 (k>=3): w_{k-1} = y^{k-1} x y x (coeff in [a, xy-yx] is -alpha_{k-1})
+    xy = {(0, 1): 1, (1, 0): -1}
+    word_checks = {}
+    for k in (5, 7, 9):
+        ok = True
+        for t in range(1, k):
+            P = sym_poly(k, t)
+            comm = br_mod(P, xy)
+            if t <= k - 2:
+                wt = (0,) * (k - t) + (1,) * t + (0, 1)
+                if comm.get(wt, 0) != 1:
+                    ok = False
+                for s in range(1, k):
+                    if s == t:
+                        continue
+                    Ps = sym_poly(k, s)
+                    if br_mod(Ps, xy).get(wt, 0) != 0:
+                        ok = False
+            else:
+                wt = (1,) * (k - 1) + (0, 1, 0)
+                if comm.get(wt, 0) != -1:
+                    ok = False
+                for s in range(1, k - 1):
+                    if br_mod(sym_poly(k, s), xy).get(wt, 0) != 0:
+                        ok = False
+        assert ok, f"Word-matching lemma failed at k={k}"
+        word_checks[str(k)] = {"terms": k - 1, "diagonal_extraction_exact": ok}
+
+    # Exact surviving index count for c = p^r + 1 (p >= 5, r >= 1)
+    dim_checks = {}
+    for p, r in [(5, 1), (5, 2), (7, 1), (7, 2), (11, 1)]:
+        pr = p ** r
+        eliminated = set()
+        for j in range(p ** (r - 1) + 1):
+            eliminated.update((j * p, j * p + 1, j * p + 2))
+        surviving = [s for s in range(pr + 3) if s not in eliminated]
+        expected = (p ** (r - 1)) * (p - 3)
+        assert len(surviving) == expected
+        assert len(eliminated) == 3 * (p ** (r - 1) + 1)
+        dim_checks[f"p={p},r={r},c={pr+1}"] = {"dim": len(surviving), "expected": expected, "surviving_sample": surviving[:6]}
+    return {"word_matching_lemma": word_checks, "quotient_dim_counts": dim_checks}
+
 def main() -> int:
     payload = {
         "theorem1_associative": check_theorem1_associative(),
@@ -631,6 +689,7 @@ def main() -> int:
         "base_case_f23": check_f23_base_case(),
         "f26_gf5_exhaustive": check_f26_gf5_exhaustive(),
         "char2_bracket_cpa": check_char2_bracket_cpa(),
+        "higher_class_phase_checks": check_higher_class_word_lemma(),
     }
     canon = json.dumps(payload, sort_keys=True, separators=(",", ":")).encode("utf-8")
     digest = hashlib.sha256(canon).hexdigest()

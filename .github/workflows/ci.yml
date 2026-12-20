@@ -33,5 +33,5 @@ jobs:
         run: |
           cd lean
           lake build ChainBracketSystem
-          LEAN_PATH=.lake/build/lib/lean lean AuditAxioms.lean
-          LEAN_PATH=.lake/build/lib/lean leanchecker --fresh ChainBracketSystem
+          lake env lean AuditAxioms.lean
+          lake env leanchecker --fresh ChainBracketSystem

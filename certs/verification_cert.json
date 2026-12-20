@@ -7,6 +7,50 @@
         "a3",
         "a1*a3 - a2**2 - a2"
       ],
+      "caseB_derived_products": {
+        "e1_e3": [
+          "0",
+          "0",
+          "0",
+          "a",
+          "0"
+        ],
+        "e1_e4": [
+          "0",
+          "0",
+          "0",
+          "0",
+          "1"
+        ],
+        "e1_e5": [
+          "0",
+          "0",
+          "0",
+          "0",
+          "0"
+        ],
+        "e2_e3": [
+          "0",
+          "0",
+          "0",
+          "b",
+          "-a"
+        ],
+        "e2_e4": [
+          "0",
+          "0",
+          "0",
+          "0",
+          "0"
+        ],
+        "e2_e5": [
+          "0",
+          "0",
+          "0",
+          "0",
+          "0"
+        ]
+      },
       "caseB_eqs": [
         "b",
         "-a**2 + a + f4",
@@ -235,6 +279,78 @@
         "9": 56
       }
     },
+    "higher_class_phase_checks": {
+      "quotient_dim_counts": {
+        "p=11,r=1,c=12": {
+          "dim": 8,
+          "expected": 8,
+          "surviving_sample": [
+            3,
+            4,
+            5,
+            6,
+            7,
+            8
+          ]
+        },
+        "p=5,r=1,c=6": {
+          "dim": 2,
+          "expected": 2,
+          "surviving_sample": [
+            3,
+            4
+          ]
+        },
+        "p=5,r=2,c=26": {
+          "dim": 10,
+          "expected": 10,
+          "surviving_sample": [
+            3,
+            4,
+            8,
+            9,
+            13,
+            14
+          ]
+        },
+        "p=7,r=1,c=8": {
+          "dim": 4,
+          "expected": 4,
+          "surviving_sample": [
+            3,
+            4,
+            5,
+            6
+          ]
+        },
+        "p=7,r=2,c=50": {
+          "dim": 28,
+          "expected": 28,
+          "surviving_sample": [
+            3,
+            4,
+            5,
+            6,
+            10,
+            11
+          ]
+        }
+      },
+      "word_matching_lemma": {
+        "5": {
+          "diagonal_extraction_exact": true,
+          "terms": 4
+        },
+        "7": {
+          "diagonal_extraction_exact": true,
+          "terms": 6
+        },
+        "9": {
+          "diagonal_extraction_exact": true,
+          "terms": 8
+        }
+      }
+    },
     "jacobson_formula": {
       "11": {
         "all_match": true,
@@ -331,5 +447,5 @@
       }
     }
   },
-  "payload_sha256": "1f0f2b7b5e401ecae478135258d577f61e1c49c9e70fb500f7a026514b0e9da7"
+  "payload_sha256": "228ccff4f4c72973981e33d43bad456622f0e28df6c2f9cfd45d88436bfa7d5a"
 }

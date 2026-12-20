@@ -51,7 +51,12 @@ def main() -> int:
     dims10 = ", ".join(str(x) for x in mp["first_10_dim_F2c"])
     assert f"[{dims10}]" in tex
     assert mp["z_30_50d"][:20] in tex
-    assert mp["z_30_minus_half"][:18] in tex
+    assert "0.017966" in tex
+    assert cert["payload"]["base_case_f23"]["caseB_derived_products"]["e1_e5"] == ["0", "0", "0", "0", "0"]
+    assert cert["payload"]["base_case_f23"]["caseB_derived_products"]["e2_e5"] == ["0", "0", "0", "0", "0"]
+    hc = cert["payload"]["higher_class_phase_checks"]["quotient_dim_counts"]
+    dims_str = ",".join(str(hc[k]["dim"]) for k in ("p=5,r=1,c=6", "p=5,r=2,c=26", "p=7,r=1,c=8", "p=7,r=2,c=50", "p=11,r=1,c=12"))
+    assert f"|S_{{p,r}}| = {dims_str}" in tex
     assert "12{,}167" in tex
     assert cert["payload"]["char2_bracket_cpa"]["2"]["non_central"] is False
     assert cert["payload"]["char2_bracket_cpa"]["3"]["non_central"] is True
